@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Navigation</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/75d205206b6d09f87546e42384a255f1.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Outfit:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div ref="{{rootRef}}" style="font-family: Outfit, sans-serif; color: #F4F0E8; background: #08080A; min-height: 88px">
+<header ref="{{navRef}}" class="nav">
+<div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 20px">
+<a href="Main.dc.html" aria-label="Illumination Media home" style="flex: none; position: relative; display: block; width: 200px; height: 65px"><img ref="{{wmRef}}" src="./assets/8aab244abe46b3322331d256d06d8681.png" alt="Illumination Media" style="position: absolute; left: 0; top: 0; width: 200px; height: auto; transition: opacity .4s, transform .5s cubic-bezier(.2,.8,.2,1)"><img ref="{{icRef}}" src="./assets/49d25118ab417f809623dc91f9bab8d5.png" alt="" style="position: absolute; left: 0; top: 50%; width: 64px; height: auto; opacity: 0; transform: translateY(-40%) scale(.7); transition: opacity .4s, transform .5s cubic-bezier(.2,.8,.2,1)"></a>
+<nav class="nl" aria-label="Main">
+<a href="Main.dc.html" class="{{c.home}}" aria-current="{{c.homeA}}">Home</a>
+<a href="About.dc.html" class="{{c.about}}" aria-current="{{c.aboutA}}">About</a>
+<a href="Events.dc.html" class="{{c.events}}" aria-current="{{c.eventsA}}">Events</a>
+<div style="position: relative" onMouseEnter="{{openDd}}" onMouseLeave="{{closeDd}}">
+<button class="{{c.media}}" onClick="{{toggleDd}}" aria-expanded="{{ddExp}}" aria-haspopup="true">Media
+<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="transform: rotate({{chevDeg}}deg); transition: transform .3s"><path d="M2 4l4 4 4-4"></path></svg></button>
+<sc-if value="{{dd}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 100%; left: 0; padding-top: 10px">
+<div class="dd" style="position: static">
+<a href="Media.dc.html"><span class="tag" style="display: block">Media</span><span style="display: block; margin-top: 4px; font-size: 15px">Film, video and photography</span></a>
+<a href="Studio.dc.html"><span class="tag" style="display: block; color: #C10005">StudioByIllumination</span><span style="display: block; margin-top: 4px; font-size: 15px">Our branding company, part of Media</span></a>
+</div>
+</div>
+</sc-if>
+</div>
+<a href="Careers.dc.html" class="{{c.careers}}" aria-current="{{c.careersA}}">Careers</a>
+<a href="Contact.dc.html" class="{{c.contact}}" aria-current="{{c.contactA}}">Contact</a>
+</nav>
+<button class="mb" onClick="{{toggleMenu}}" aria-label="Open menu" aria-expanded="{{menuExp}}" style="align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #F4F0E840; background: transparent; color: #F4F0E8; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 6h16M2 14h16"></path></svg>
+</button>
+</div>
+</header>
+<sc-if value="{{menu}}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="position: fixed; inset: 0; z-index: 130; background: #08080A; padding: 24px max(5vw, 20px); display: flex; flex-direction: column; gap: 4px; overflow-y: auto">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px">
+<img src="./assets/8aab244abe46b3322331d256d06d8681.png" alt="Illumination Media" style="width: 180px; height: auto">
+<button onClick="{{toggleMenu}}" aria-label="Close menu" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid #F4F0E840; background: transparent; color: #F4F0E8; cursor: pointer; font-size: 24px">×</button>
+</div>
+<a href="Main.dc.html" style="font: 700 34px/1.5 Inter, sans-serif; text-decoration: none">Home</a>
+<a href="About.dc.html" style="font: 700 34px/1.5 Inter, sans-serif; text-decoration: none">About</a>
+<a href="Events.dc.html" style="font: 700 34px/1.5 Inter, sans-serif; text-decoration: none">Events</a>
+<a href="Media.dc.html" style="font: 700 34px/1.5 Inter, sans-serif; text-decoration: none">Media</a>
+<a href="Studio.dc.html" style="font: 400 22px/1.6 Outfit, sans-serif; text-decoration: none; padding-left: 20px; border-left: 2px solid #C10005; color: #CBC6BE">StudioByIllumination</a>
+<a href="Careers.dc.html" style="font: 700 34px/1.5 Inter, sans-serif; text-decoration: none">Careers</a>
+<a href="Contact.dc.html" style="font: 700 34px/1.5 Inter, sans-serif; text-decoration: none">Contact</a>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","about","events","media","studio","careers","contact"],"default":"home"},"$preview":{"width":1440,"height":88}}'>
+class Component extends DCLogic {
+  constructor(...a) {
+    super(...a);
+    this.state = { dd: false, menu: false };
+    this.rootRef = (el) => { this.root = el; };
+    this.navRef = (el) => { this.nav = el; };
+    this.wmRef = (el) => { this.wm = el; };
+    this.icRef = (el) => { this.ic = el; };
+  }
+  componentDidMount() {
+    const doc = (this.root && this.root.ownerDocument) || document;
+    const win = doc.defaultView || window; this.win = win;
+    const de = doc.documentElement;
+    this.onScroll = () => {
+      const y = win.scrollY || 0;
+      if (this.nav) this.nav.classList.toggle('s', y > 30);
+      const c = y > 120;
+      if (this.wm) { this.wm.style.opacity = c ? '0' : '1'; this.wm.style.transform = c ? 'translateY(-10px)' : 'none'; }
+      if (this.ic) { this.ic.style.opacity = c ? '1' : '0'; this.ic.style.transform = c ? 'translateY(-50%) scale(1)' : 'translateY(-40%) scale(.7)'; }
+      de.style.setProperty('--sy', String(Math.round(y)));
+    };
+    win.addEventListener('scroll', this.onScroll, { passive: true }); this.onScroll();
+    this.onMove = (e) => {
+      const t = e.target, b = t && t.closest && t.closest('.bx');
+      if (b) { const r = b.getBoundingClientRect(); b.style.setProperty('--mx', (e.clientX - r.left) + 'px'); b.style.setProperty('--my', (e.clientY - r.top) + 'px'); }
+    };
+    win.addEventListener('pointermove', this.onMove, { passive: true });
+    if (!('IntersectionObserver' in win)) return;
+    this.io = new win.IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); this.io.unobserve(e.target); } }), { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    const scan = () => {
+      if (de.scrollHeight <= win.innerHeight + 80) { de.removeAttribute('data-io'); return; }
+      de.setAttribute('data-io', '');
+      doc.querySelectorAll('.rv:not([data-seen])').forEach((el) => { el.setAttribute('data-seen', ''); this.io.observe(el); });
+    };
+    scan(); this.t1 = win.setTimeout(scan, 300);
+    this.mo = new win.MutationObserver(() => { win.clearTimeout(this.t2); this.t2 = win.setTimeout(scan, 60); });
+    this.mo.observe(doc.body, { childList: true, subtree: true });
+  }
+  componentWillUnmount() {
+    const win = this.win || window;
+    win.removeEventListener('scroll', this.onScroll); win.removeEventListener('pointermove', this.onMove);
+    if (this.io) this.io.disconnect(); if (this.mo) this.mo.disconnect();
+    win.clearTimeout(this.t1); win.clearTimeout(this.t2);
+  }
+  renderVals() {
+    const act = this.props.active ?? 'home';
+    const keys = ['home', 'about', 'events', 'careers', 'contact'];
+    const c = {};
+    keys.forEach((k) => { c[k] = act === k ? 'on' : ''; c[k + 'A'] = act === k ? 'page' : 'false'; });
+    c.media = (act === 'media' || act === 'studio') ? 'ddb on' : 'ddb';
+    const S = this.state;
+    return {
+      rootRef: this.rootRef, navRef: this.navRef, wmRef: this.wmRef, icRef: this.icRef, c,
+      dd: S.dd, ddExp: S.dd ? 'true' : 'false', chevDeg: S.dd ? 180 : 0,
+      openDd: () => this.setState({ dd: true }), closeDd: () => this.setState({ dd: false }), toggleDd: () => this.setState({ dd: !S.dd }),
+      menu: S.menu, menuExp: S.menu ? 'true' : 'false', toggleMenu: () => this.setState({ menu: !S.menu })
+    };
+  }
+}
+</script>
+</body>
+</html>

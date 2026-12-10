@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StudioByIllumination — Branding by Illumination Media</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/75d205206b6d09f87546e42384a255f1.css">
+<meta name="description" content="StudioByIllumination is the branding company of Illumination Media: brand strategy, identity and logo design, packaging and social branding.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Outfit:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="background: #08080A; color: #F4F0E8; font-family: Outfit, sans-serif">
+<dc-import name="Nav" active="studio" hint-size="100%,88px"></dc-import>
+
+<header style="position: relative; overflow: hidden; padding: 170px 0 100px">
+<div class="wrap" style="position: relative">
+<p class="tag muted" style="animation: fade 1s .1s both"><a href="Media.dc.html" style="text-decoration: none">Media</a> <span aria-hidden="true">/</span> <span style="color: #F4F0E8">StudioByIllumination</span></p>
+<img class="orb" src="./assets/68d3c6fc726f8d6cabd47c364d59e953.png" alt="" aria-hidden="true" style="position: absolute; left: -40px; top: 60px; width: min(560px, 90%); height: auto; opacity: .9; pointer-events: none">
+<img class="spin hideM" src="./assets/7d00800accf521fe21b451985bd36a78.png" alt="" aria-hidden="true" style="position: absolute; right: 6%; top: 40px; width: 90px; height: auto">
+<img src="./assets/2557f60ca3f035c392adbc432e6ee60c.png" alt="Creative / Studio" style="width: min(420px, 80%); height: auto; margin-top: 40px; animation: fade 1.2s .2s both">
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 40px">
+<h1 style="max-width: 13ch">
+<span class="ln"><span style="animation-delay: .3s">Brands built to</span></span>
+<span class="ln"><span style="animation-delay: .42s">be remembered.</span></span>
+</h1>
+<div style="max-width: 440px; animation: fade 1s .8s both">
+
+<p class="lead muted">StudioByIllumination is the branding company of Illumination Media. We shape what a brand stands for, how it looks and how it shows up — on a shelf, a screen or a stage.</p>
+</div>
+</div>
+</div>
+</header>
+
+<section class="ivy sec" aria-labelledby="svc">
+<div class="wrap">
+<div class="head rv"><div><p class="tag red">What we do</p><h2 id="svc" style="margin-top: 14px">Four ways we build brands.</h2></div><p class="lead muted">Take one, or all four as a complete brand system.</p></div>
+<div class="g2">
+<sc-for list="{{svcs}}" as="s" hint-placeholder-count="4">
+<div class="bx rv" style="min-height: 330px">
+<img class="arc" src="./assets/8e57bd3bffb16ed9def5cc670e1ae48e.png" alt=""><img class="star" src="./assets/7d00800accf521fe21b451985bd36a78.png" alt="">
+<p class="tag red">{{s.k}}</p>
+<h3 style="font-size: clamp(26px, 2.4vw, 34px)">{{s.t}}</h3>
+<p class="muted">{{s.d}}</p>
+<ul style="list-style: none; margin: auto 0 0; padding: 18px 0 0; border-top: 1px solid #08080A26; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{s.out}}" as="o" hint-placeholder-count="3"><li class="tag" style="padding: 8px 12px; border: 1px solid #08080A33; border-radius: 999px">{{o}}</li></sc-for>
+</ul>
+<img class="sig" src="./assets/6a530e3b5c19325f1f39bc608ca0bae3.png" alt="">
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="how">
+<div class="wrap">
+<div class="head rv"><div><p class="tag" style="color: #D8FF36">How we work</p><h2 id="how" style="margin-top: 14px">Structure before style.</h2></div><p class="lead muted">One dominant idea, one supporting message, one signature detail.</p></div>
+<div class="g3">
+<div class="bx rv" style="min-height: 260px"><p style="font: 700 44px/1 Inter, sans-serif; color: #C10005">1</p><h3>Discover</h3><p class="muted">Workshops, audience research and a hard look at your category.</p></div>
+<div class="bx rv" style="min-height: 260px; transition-delay: .1s"><p style="font: 700 44px/1 Inter, sans-serif; color: #C10005">2</p><h3>Define</h3><p class="muted">Positioning, brand idea, voice and the story you'll tell for years.</p></div>
+<div class="bx rv" style="min-height: 260px; transition-delay: .2s"><p style="font: 700 44px/1 Inter, sans-serif; color: #C10005">3</p><h3>Design and roll out</h3><p class="muted">Identity, packaging and social systems, with guidelines your team can use.</p></div>
+</div>
+</div>
+</section>
+
+<section id="portfolio" class="sec" style="padding-top: 0" aria-labelledby="pf">
+<div class="wrap">
+<div class="head rv"><div><p class="tag red">Portfolio</p><h2 id="pf" style="margin-top: 14px">Branding work</h2></div><p class="lead muted">Filter by discipline and open any project for the brief and what we made.</p></div>
+<dc-import name="Gallery" items="{{work}}" cats="{{cats}}" hint-size="100%,1100px"></dc-import>
+</div>
+</section>
+
+<dc-import name="Footer" cta="Building a brand?" sub="Tell us where your brand is today and where it needs to go. We reply within one working day." label="Branding enquiry" hint-size="100%,760px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      svcs: [
+        { k: 'Strategy', t: 'Brand strategy', d: 'Positioning, audience, brand idea and voice — the thinking every design decision answers to.', out: ['Positioning', 'Brand idea', 'Tone of voice'] },
+        { k: 'Identity', t: 'Identity & logo', d: 'Logos, type, colour and graphic systems that hold up from a favicon to a hoarding.', out: ['Logo', 'Visual system', 'Guidelines'] },
+        { k: 'Packaging', t: 'Packaging', d: 'Packs that win the shelf and the unboxing, designed with print production in mind.', out: ['Structure', 'Pack graphics', 'Print-ready files'] },
+        { k: 'Social', t: 'Social branding', d: 'Templates, grids and content rules so every post looks like you, whoever makes it.', out: ['Templates', 'Grid system', 'Content pillars'] }
+      ],
+      cats: ['Strategy', 'Identity', 'Packaging', 'Social'],
+      work: [
+        { t: 'Identity for a boutique hotel', cat: 'Identity', art: 'i', client: '[Client]', loc: 'Jaipur', year: '[YEAR]', brief: 'A quiet, premium identity that feels local without leaning on clichés.', did: ['Naming support', 'Logo and visual system', 'Signage and stationery'] },
+        { t: 'Packaging for an artisanal tea brand', cat: 'Packaging', art: 'r', client: '[Client]', loc: 'Darjeeling', year: '[YEAR]', brief: 'A range of twelve teas that reads as one family on shelf and online.', did: ['Pack architecture', 'Illustration direction', 'Print production'] },
+        { t: 'Social system for a fitness studio', cat: 'Social', art: '', client: '[Client]', loc: 'Mumbai', year: '[YEAR]', brief: 'Give a five-person team templates they can post from every day without losing the brand.', did: ['Template set', 'Grid rules', 'Content pillars'] },
+        { t: 'Repositioning for a regional food brand', cat: 'Strategy', art: 'i', client: '[Client]', loc: 'Kochi', year: '[YEAR]', brief: 'Move a 30-year-old brand from price-led to quality-led without losing loyal buyers.', did: ['Customer research', 'Positioning and brand idea', 'Messaging framework'] },
+        { t: 'Rebrand for a design-led start-up', cat: 'Identity', art: 'r', client: '[Client]', loc: 'Bengaluru', year: '[YEAR]', brief: 'An identity that grows from a pitch deck to a product team of fifty.', did: ['Logo and type system', 'Product UI kit', 'Brand guidelines'] },
+        { t: 'Festive gift packaging', cat: 'Packaging', art: '', client: '[Client]', loc: 'New Delhi', year: '[YEAR]', brief: 'A limited-edition box that people keep after the gift is gone.', did: ['Structural design', 'Finishes and foiling', 'Launch shoot with our Media team'] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

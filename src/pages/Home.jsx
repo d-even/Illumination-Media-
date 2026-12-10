@@ -14,7 +14,7 @@ export default function Home() {
     <>
       <Seo {...home.seo} />
       <HomeHero />
-      <Marquee items={home.marquee} />
+      <Marquee items={home.marquee} items2={home.marquee2} />
       <GroupCards {...home.group} />
       <Showreel {...home.showreel} />
       <Gallery {...home.gallery} />

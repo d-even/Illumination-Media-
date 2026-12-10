@@ -1,12 +1,13 @@
 import { useState } from 'react'
+import blurBg from '../../assets/work/gallery-blur.jpg'
 import { assets } from '../../data/assets'
 import { ArrowRight } from '../ui/Icons'
 import { CloseButton, Modal } from '../ui/Modal'
 import { SectionHead } from '../ui/SectionHead'
 
 /**
- * Photo gallery under the showreel. A blurred, darkened copy of the photos sits behind the
- * section; tiles open a lightbox with previous / next.
+ * Photo gallery under the showreel. A pre-blurred collage of the photos sits behind the
+ * section (baked into an image so scrolling stays smooth); tiles open a lightbox with previous / next.
  */
 export function Gallery({ tag, title, lead, images = assets.home.gallery }) {
   const [open, setOpen] = useState(-1)
@@ -17,11 +18,7 @@ export function Gallery({ tag, title, lead, images = assets.home.gallery }) {
     <section className="relative isolate overflow-hidden py-[clamp(72px,9vw,128px)]" aria-labelledby="gallery-title">
       {/* Blurred backdrop */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <div className="absolute inset-[-10%] grid grid-cols-3 opacity-60 blur-[70px] saturate-150">
-          {images.slice(0, 6).map((im) => (
-            <img key={im.src} src={im.src} alt="" className="h-full w-full object-cover" />
-          ))}
-        </div>
+        <img src={blurBg} alt="" className="absolute inset-0 h-full w-full object-cover opacity-70" />
         <div className="absolute inset-0 bg-ink/70" />
         <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />

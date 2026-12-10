@@ -14,6 +14,8 @@ export const home = {
 
   marquee: ['Brand positioning', 'Creative strategy', 'Photography & video', 'Social media', 'Paid media', 'Exhibitions', 'Brand activations', 'Identity systems'],
 
+  marquee2: ['Events & exhibitions', 'Content & social', 'Brand building', 'Made in the UAE', 'Est. 2015', 'Lead generation'],
+
   gallery: {
     tag: 'Gallery',
     title: 'A look at the work.',

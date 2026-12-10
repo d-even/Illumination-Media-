@@ -4,7 +4,7 @@ import { ImageIcon, VideoIcon } from './Icons'
  * A photo/video that fills its parent, or the Demo-style dashed placeholder
  * naming exactly what to supply. The parent sets size and ratio (e.g. `.art`).
  */
-export function Media({ src, alt = '', label = 'Image placeholder', hint, video = false, poster, className = '' }) {
+export function Media({ src, alt = '', label = 'Image placeholder', hint, video = false, poster, loading = 'lazy', className = '' }) {
   if (src && video) {
     return (
       <video
@@ -20,7 +20,7 @@ export function Media({ src, alt = '', label = 'Image placeholder', hint, video 
     )
   }
   if (src) {
-    return <img className={`absolute inset-0 h-full w-full object-cover ${className}`} src={src} alt={alt} loading="lazy" decoding="async" />
+    return <img className={`absolute inset-0 h-full w-full object-cover ${className}`} src={src} alt={alt} loading={loading} decoding="async" />
   }
 
   const Icon = video ? VideoIcon : ImageIcon

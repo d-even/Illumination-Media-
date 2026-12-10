@@ -1,5 +1,6 @@
 import eventsLogo from '../assets/Logo EVENT/2.png'
-import mediaLogo from '../assets/LogoMedia/5.png'
+import iLogo from '../assets/brand/icon-light.png'
+import mediaLogo from '../assets/LogoMedia/2.png'
 import { PageHero } from '../components/blocks/PageHero'
 import { WordReveal } from '../components/blocks/WordReveal'
 import { FooterCta } from '../components/layout/Footer'
@@ -139,10 +140,9 @@ function OrgChart() {
   return (
     <div className="rv flex flex-col items-center">
       <Box ring className="w-[min(420px,100%)] items-center border-ink! bg-ink! text-center text-ivory">
+        <img src={iLogo} alt="" aria-hidden="true" className="h-auto w-[72px]" />
         <p className="tag text-volt">Parent group</p>
-        <h3>
-          <img src={mediaLogo} alt="Illumination Media" className="mx-auto h-auto w-[min(260px,100%)]" />
-        </h3>
+        <h3>Illumination Media</h3>
       </Box>
       <div aria-hidden="true" className={vLine} />
       <div aria-hidden="true" className="h-0.5 w-1/2 bg-ember max-md:hidden" />
@@ -161,7 +161,9 @@ function OrgChart() {
           <div aria-hidden="true" className={`${vLine} max-md:hidden`} />
           <Box to="/media" className="w-[min(380px,100%)] items-center text-center">
             <p className="tag red">Division</p>
-            <h3>Media</h3>
+            <h3>
+              <img src={mediaLogo} alt="Illumination Media" className="mx-auto h-auto w-[min(260px,100%)]" />
+            </h3>
             <p className="muted text-base">Film, video and photography</p>
           </Box>
           <div aria-hidden="true" className={vLine} />

@@ -1,12 +1,13 @@
 import { useRef } from 'react'
 import { projectImage } from '../../data/assets'
-import { gsap, MQ, useGSAP } from '../../lib/motion'
-import { Box } from '../ui/Box'
+import { gsap, MQ, ScrollTrigger, useGSAP } from '../../lib/motion'
+import { Box, GoArrow } from '../ui/Box'
 import { Media } from '../ui/Media'
 import { SectionHead } from '../ui/SectionHead'
 
 /**
- * Selected work. On desktop the section pins and the cards slide sideways as you scroll down;
+ * Selected work. On desktop the section pins (sized to exactly one screen, so nothing is cut off)
+ * and the wide cards slide sideways as you scroll down;
  * on touch screens it's a native swipeable row.
  */
 export function WorkScroller({ tag, title, lead, items }) {
@@ -26,7 +27,9 @@ export function WorkScroller({ tag, title, lead, items }) {
             start: 'top top',
             end: () => `+=${distance()}`,
             pin: true,
-            scrub: 0.6,
+            // Lenis already smooths the scroll; a second scrub delay makes it feel floaty
+            scrub: true,
+            anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         })
@@ -36,56 +39,61 @@ export function WorkScroller({ tag, title, lead, items }) {
           scrollTrigger: { trigger: ref.current, start: 'top top', end: () => `+=${distance()}`, scrub: true },
         })
       })
+      // Re-measure once the card images have loaded so the scroll distance is exact
+      const imgs = [...ref.current.querySelectorAll('img')]
+      let pending = imgs.filter((im) => !im.complete).length
+      const done = () => --pending === 0 && ScrollTrigger.refresh()
+      imgs.forEach((im) => !im.complete && im.addEventListener('load', done, { once: true }))
       return () => mm.revert()
     },
     { scope: ref },
   )
 
   return (
-    <section id="work" ref={ref} className="ivy overflow-hidden py-[clamp(72px,9vw,120px)] lg:py-16 lg:flex lg:min-h-screen lg:flex-col lg:justify-center" aria-labelledby="work-title">
+    <section id="work" ref={ref} className="ivy overflow-hidden py-[clamp(72px,9vw,120px)] [--work-h:clamp(420px,calc(100svh-290px),540px)] lg:flex lg:h-svh lg:flex-col lg:justify-center lg:py-10" aria-labelledby="work-title">
       <div className="wrap">
-        <SectionHead id="work-title" tag={tag} title={title} lead={lead} className="mb-10!" />
+        <SectionHead id="work-title" tag={tag} title={title} lead={lead} className="mb-8!" />
       </div>
-      <ul className="track flex snap-x snap-mandatory gap-5 overflow-x-auto px-[max(5vw,20px)] pb-4 lg:overflow-visible lg:pb-0 [scrollbar-width:none]">
+      <ul className="track flex snap-x snap-mandatory gap-5 overflow-x-auto px-[max(5vw,20px)] pb-4 will-change-transform lg:snap-none lg:overflow-visible lg:pb-0 [scrollbar-width:none]">
         {items.map((p, i) => {
           const img = projectImage(p.key, p.category.split(' · ')[0])
           return (
-            <li key={p.key} className="flex w-[min(84vw,460px)] shrink-0 snap-start lg:w-[380px]">
-              <Box to={p.to} arc={false} go className="w-full p-4!">
-                <div className="art zoom">
-                  <Media {...img} alt={img.alt || p.title} />
+            <li key={p.key} className="flex w-[min(84vw,460px)] shrink-0 snap-start lg:h-[var(--work-h)] lg:w-[min(760px,62vw)]">
+              <Box to={p.to} arc={false} className="w-full p-4! lg:flex-row! lg:gap-7!">
+                <div className="art zoom shrink-0 lg:aspect-auto! lg:h-full lg:w-[42%]">
+                  <Media {...img} alt={img.alt || p.title} loading="eager" />
                 </div>
-                <div className="flex flex-col gap-3 px-2 pb-2">
+                <div className="flex min-w-0 flex-1 flex-col gap-3 px-2 pb-2 lg:px-0 lg:py-3 lg:pr-3">
                   <p className="tag red">
                     {String(i + 1).padStart(2, '0')} · {p.category}
                   </p>
-                  <h3 className="text-[24px]!">{p.title}</h3>
-                  <p className="muted text-base">{p.brief}</p>
-                  <ul className="flex flex-col gap-1 text-[15px]">
+                  <h3 className="text-[clamp(22px,2vw,28px)]!">{p.title}</h3>
+                  <p className="muted text-[15px] leading-relaxed">{p.brief}</p>
+                  <ul className="flex flex-wrap gap-1.5">
                     {p.did.map((d) => (
-                      <li key={d} className="flex gap-2.5">
-                        <span className="mt-2 size-1.5 shrink-0 rounded-full bg-ember" />
+                      <li key={d} className="rounded-full border border-ink/15 px-2.5 py-0.5 text-[13px]">
                         {d}
                       </li>
                     ))}
                   </ul>
                   {p.stats && (
-                    <ul className="mt-1 grid grid-cols-2 gap-2 border-t border-ink/15 pt-3">
+                    <ul className="mt-1 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-ink/15 pt-3">
                       {p.stats.map((st) => (
-                        <li key={st.t} className="text-[14px] leading-snug">
-                          <span className="block font-display text-[20px] font-bold tracking-[-0.02em] text-ember">{st.n}</span>
+                        <li key={st.t} className="text-[13px] leading-snug">
+                          <span className="block font-display text-[19px] font-bold tracking-[-0.02em] text-ember">{st.n}</span>
                           {st.t}
                         </li>
                       ))}
                     </ul>
                   )}
+                  <GoArrow className="mt-auto" />
                 </div>
               </Box>
             </li>
           )
         })}
       </ul>
-      <div className="wrap mt-10 hidden lg:block" aria-hidden="true">
+      <div className="wrap mt-8 hidden lg:block" aria-hidden="true">
         <div className="h-px bg-ink/15">
           <div className="work-bar h-px origin-left scale-x-0 bg-ember" />
         </div>

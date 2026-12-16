@@ -95,7 +95,7 @@ export default function Events() {
           <ul className="g3">
             {team.people.map((p, i) => (
               <li key={p.name} className="flex">
-                <Box arc={false} className="rv w-full p-4!" style={{ transitionDelay: `${i * 80}ms` }}>
+                <Box className="rv w-full p-4!" style={{ transitionDelay: `${i * 80}ms` }}>
                   <div className="art zoom aspect-square!">
                     <Media {...assets.events.team[i]} alt={`${p.name}, ${p.role}`} />
                   </div>

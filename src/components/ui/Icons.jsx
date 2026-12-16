@@ -44,6 +44,12 @@ export const Play = (p) => (
   </Svg>
 )
 
+export const Pause = (p) => (
+  <Svg {...p}>
+    <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none" />
+  </Svg>
+)
+
 export const ChevronDown = (p) => (
   <Svg {...p}>
     <path d="m6 9 6 6 6-6" />

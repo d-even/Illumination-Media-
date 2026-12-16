@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { PageHero } from '../components/blocks/PageHero'
-import { FooterCta } from '../components/layout/Footer'
 import { Box } from '../components/ui/Box'
 import { Button } from '../components/ui/Button'
 import { Upload } from '../components/ui/Icons'
@@ -10,7 +9,7 @@ import { Seo } from '../components/ui/Seo'
 import { assets } from '../data/assets'
 import { careers } from '../data/pages/careers'
 import { scrollToTarget } from '../lib/smoothScroll'
-import { isEmail, submitForm } from '../lib/submit'
+import { isEmail, isPhone, isWebAddress, submitForm } from '../lib/submit'
 
 const OPEN = 'Open application'
 
@@ -94,8 +93,6 @@ export default function Careers() {
           </div>
         </div>
       </section>
-
-      <FooterCta {...careers.footerCta} />
     </>
   )
 }
@@ -115,11 +112,19 @@ function ApplicationForm({ role, setRole, roleOptions }) {
     const data = new FormData(form)
     const name = String(data.get('name') || '').trim()
     const email = String(data.get('email') || '').trim()
+    const phone = String(data.get('phone') || '')
+    const portfolio = String(data.get('portfolio') || '')
+    const linkedin = String(data.get('linkedin') || '')
+    const why = String(data.get('why') || '').trim()
 
     let problem = null
     if (!name) problem = ['name', 'Please add your name.']
     else if (!isEmail(email)) problem = ['email', 'Please add a valid email address.']
+    else if (!isPhone(phone)) problem = ['phone', 'Please add a valid phone number.']
     else if (!cv) problem = ['cv', 'Please attach your CV.']
+    else if (!isWebAddress(portfolio)) problem = ['portfolio', 'Please add a link to your portfolio.']
+    else if (!isWebAddress(linkedin)) problem = ['linkedin', 'Please add a link to your LinkedIn profile.']
+    else if (!why) problem = ['why', 'Please tell us why you want to join.']
     setError(problem)
     if (problem) {
       form.elements[problem[0]]?.focus()
@@ -171,14 +176,12 @@ function ApplicationForm({ role, setRole, roleOptions }) {
         <input id="a-email" name="email" type="email" autoComplete="email" required aria-invalid={invalid('email')} />
       </div>
       <div className="fld">
-        <label htmlFor="a-phone">
-          Phone <span className="opt">(optional)</span>
-        </label>
-        <input id="a-phone" name="phone" type="tel" autoComplete="tel" />
+        <label htmlFor="a-phone">Phone</label>
+        <input id="a-phone" name="phone" type="tel" autoComplete="tel" required aria-invalid={invalid('phone')} />
       </div>
       <div className="fld">
         <label htmlFor="a-role">Role</label>
-        <select id="a-role" name="role" value={role} onChange={(e) => setRole(e.target.value)}>
+        <select id="a-role" name="role" required value={role} onChange={(e) => setRole(e.target.value)}>
           {roleOptions.map((o) => (
             <option key={o}>{o}</option>
           ))}
@@ -197,6 +200,7 @@ function ApplicationForm({ role, setRole, roleOptions }) {
           <input
             name="cv"
             type="file"
+            required
             accept=".pdf,.doc,.docx"
             className="sr-only"
             onChange={(e) => {
@@ -214,22 +218,16 @@ function ApplicationForm({ role, setRole, roleOptions }) {
         </label>
       </div>
       <div className="fld">
-        <label htmlFor="a-portfolio">
-          Portfolio URL <span className="opt">(optional)</span>
-        </label>
-        <input id="a-portfolio" name="portfolio" type="url" placeholder="https://" />
+        <label htmlFor="a-portfolio">Portfolio URL</label>
+        <input id="a-portfolio" name="portfolio" type="url" placeholder="https://" required aria-invalid={invalid('portfolio')} />
       </div>
       <div className="fld">
-        <label htmlFor="a-linkedin">
-          LinkedIn URL <span className="opt">(optional)</span>
-        </label>
-        <input id="a-linkedin" name="linkedin" type="url" placeholder="https://" />
+        <label htmlFor="a-linkedin">LinkedIn URL</label>
+        <input id="a-linkedin" name="linkedin" type="url" placeholder="https://" required aria-invalid={invalid('linkedin')} />
       </div>
       <div className="fld full">
-        <label htmlFor="a-why">
-          Why Illumination? <span className="opt">(optional)</span>
-        </label>
-        <textarea id="a-why" name="why" />
+        <label htmlFor="a-why">Why Illumination?</label>
+        <textarea id="a-why" name="why" required aria-invalid={invalid('why')} />
       </div>
       <div className="fld full flex-row! flex-wrap items-center justify-between gap-4">
         <p className="err" role="alert">

@@ -11,17 +11,64 @@ export const media = {
     lead: 'Brand films, event films, social video and photography, written, shot and finished in-house, with the same strategy that drives the rest of the group.',
   },
 
+  /** Bento grid: `id` ties each capability to its tile in CapabilitiesBento.jsx */
   capabilities: {
-    tag: 'Our capabilities',
-    title: 'Think. Make. Move.',
-    lead: 'One connected narrative, from first impression to commercial impact.',
+    tag: 'Think. Make. Move.',
+    title: 'Our capabilities',
+    items: {
+      strategy: { k: 'Think', t: 'Strategy & research', d: 'Brand positioning, audience and market research, creative strategy and campaign concepts.' },
+      content: { k: 'Make', t: 'Photography & video', d: 'Short- and long-form content, shot and finished in-house.' },
+      art: { k: 'Make', t: 'Art direction & copy', d: 'Visual direction and words that make the work feel like one brand.' },
+      social: { k: 'Make', t: 'Social media management', d: 'Calendars, community and daily publishing, plus websites and brand collateral.' },
+      paid: { k: 'Move', t: 'Paid media & influencers', d: 'Paid campaigns and influencer collaborations built to generate qualified leads.' },
+      analytics: { k: 'Move', t: 'Analytics & optimisation', d: 'Community engagement, reporting and digital performance, improved month on month.', stat: { n: '745K', t: 'views from month 2, Bombay House' } },
+    },
+  },
+
+  work: {
+    button: "Brands we've delivered",
+    tag: 'Selected work',
+    title: 'Results, project by project.',
+    lead: 'A few recent partnerships, with what we were asked for, what we did and what it delivered.',
     items: [
-      { k: 'Think', t: 'Strategy & research', d: 'Brand positioning, audience and market research, creative strategy and campaign concepts.' },
-      { k: 'Make', t: 'Photography & video', d: 'Short- and long-form content, shot and finished in-house.' },
-      { k: 'Make', t: 'Art direction & copy', d: 'Visual direction and words that make the work feel like one brand.' },
-      { k: 'Make', t: 'Social media management', d: 'Calendars, community and daily publishing, plus websites and brand collateral.' },
-      { k: 'Move', t: 'Paid media & influencers', d: 'Paid campaigns and influencer collaborations built to generate qualified leads.' },
-      { k: 'Move', t: 'Analytics & optimisation', d: 'Community engagement, reporting and digital performance, improved month on month.' },
+      {
+        key: 'bombay-house',
+        category: 'Dining & experience',
+        title: 'Bombay House',
+        brief: 'A taste of timeless tradition: a social-first expression of culture, warmth and culinary storytelling.',
+        did: ['Brand storytelling', 'Content direction', 'Digital expression', 'Lead generation'],
+        stats: [{ n: '745K', t: 'views from month 2' }, { n: '400K', t: 'non-follower views' }, { n: '750', t: 'qualified inquiries' }, { n: 'AED 9K', t: 'ad spend in 2 months' }],
+      },
+      {
+        key: 'studio-lumen',
+        category: 'Design & interiors',
+        title: 'Studio Lumen',
+        brief: 'Space has a language: an architectural visual direction that lets materials, form and atmosphere carry the story.',
+        did: ['Brand system', 'Creative direction', 'Content styling'],
+      },
+      {
+        key: 'facette',
+        category: 'Beauty & wellness',
+        title: 'Facette facial bar',
+        brief: 'The art of feeling confident: a refined digital presence shaped around skin aesthetics, self-care and modern beauty.',
+        did: ['Visual storytelling', 'Content direction', 'Digital expression', 'Lead generation'],
+        stats: [{ n: '330K', t: 'views from month 2' }, { n: '94.5%', t: 'non-follower views' }, { n: '249', t: 'qualified inquiries' }, { n: 'AED 8.2K', t: 'ad spend in 2 months' }],
+      },
+      {
+        key: 'space-manager',
+        category: 'Property & facility management',
+        title: 'Space Manager',
+        brief: 'Every space deserves better care: a modern digital presence built around reliability, precision and professional property care.',
+        did: ['Brand storytelling', 'Content direction', 'Digital expression', 'Lead generation'],
+        stats: [{ n: '122K', t: 'views from month 2' }, { n: '116K', t: 'non-follower views' }, { n: '268', t: 'qualified inquiries' }, { n: 'AED 5.9K', t: 'ad spend in 2 months' }],
+      },
+      {
+        key: 'alchemy',
+        category: 'Wellness & visual storytelling',
+        title: 'Alchemy',
+        brief: 'One vision, many experiences: a bold visual direction for red light therapy and recovery technology.',
+        did: ['Creative direction', 'Social media', 'Visual storytelling', 'Digital content'],
+      },
     ],
   },
 
@@ -44,9 +91,9 @@ export const media = {
   },
 
   footerCta: {
-    label: 'Media enquiry',
-    title: 'Have something to film?',
-    text: 'Tell us about the story, the audience and the deadline. We reply within one working day.',
-    service: 'Media',
+    label: 'Start a project',
+    title: 'Building a brand?',
+    text: 'Tell us where your brand is today and where it needs to go. We reply within one working day.',
+    service: 'Branding',
   },
 }

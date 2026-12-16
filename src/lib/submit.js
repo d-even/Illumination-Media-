@@ -31,6 +31,12 @@ export async function submitForm(kind, data) {
 
 export const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())
 
+/** At least 7 digits; spaces, brackets, dashes and a leading + are fine. */
+export const isPhone = (v) => /^\+?[\d\s().-]+$/.test(v.trim()) && v.replace(/\D/g, '').length >= 7
+
+/** Web address, with or without https:// */
+export const isWebAddress = (v) => /^(https?:\/\/)?[^\s/.]+(\.[^\s/.]+)+(\/\S*)?$/i.test(v.trim())
+
 /** wa.me link with a pre-filled message. */
 export function whatsappLink(number, lines = []) {
   const text = ["Hi Illumination Media, I'd like to talk about a project.", ...lines].filter(Boolean).join('\n')

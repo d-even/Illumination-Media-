@@ -1,17 +1,21 @@
-import { useRef } from 'react'
-import { projectImage } from '../../data/assets'
+import { useCallback, useRef, useState } from 'react'
+import { assets, projectImage } from '../../data/assets'
 import { gsap, MQ, ScrollTrigger, useGSAP } from '../../lib/motion'
-import { Box, GoArrow } from '../ui/Box'
+import { Box } from '../ui/Box'
+import { Button } from '../ui/Button'
 import { Media } from '../ui/Media'
+import { CloseButton, Modal } from '../ui/Modal'
 import { SectionHead } from '../ui/SectionHead'
 
 /**
  * Selected work. On desktop the section pins (sized to exactly one screen, so nothing is cut off)
  * and the wide cards slide sideways as you scroll down;
- * on touch screens it's a native swipeable row.
+ * on touch screens it's a native swipeable row. The button on each card opens what we delivered for that brand.
  */
-export function WorkScroller({ tag, title, lead, items }) {
+export function WorkScroller({ tag, title, lead, items, button }) {
   const ref = useRef(null)
+  const [open, setOpen] = useState(null)
+  const close = useCallback(() => setOpen(null), [])
 
   useGSAP(
     () => {
@@ -50,7 +54,7 @@ export function WorkScroller({ tag, title, lead, items }) {
   )
 
   return (
-    <section id="work" ref={ref} className="ivy overflow-hidden py-[clamp(72px,9vw,120px)] [--work-h:clamp(420px,calc(100svh-290px),540px)] lg:flex lg:h-svh lg:flex-col lg:justify-center lg:py-10" aria-labelledby="work-title">
+    <section id="work" ref={ref} className="overflow-hidden py-[clamp(72px,9vw,120px)] [--work-h:clamp(420px,calc(100svh-290px),540px)] lg:flex lg:h-svh lg:flex-col lg:justify-center lg:py-10" aria-labelledby="work-title">
       <div className="wrap">
         <SectionHead id="work-title" tag={tag} title={title} lead={lead} className="mb-8!" />
       </div>
@@ -59,7 +63,7 @@ export function WorkScroller({ tag, title, lead, items }) {
           const img = projectImage(p.key, p.category.split(' · ')[0])
           return (
             <li key={p.key} className="flex w-[min(84vw,460px)] shrink-0 snap-start lg:h-[var(--work-h)] lg:w-[min(760px,62vw)]">
-              <Box to={p.to} arc={false} className="w-full p-4! lg:flex-row! lg:gap-7!">
+              <Box className="w-full p-4! lg:flex-row! lg:gap-7!">
                 <div className="art zoom shrink-0 lg:aspect-auto! lg:h-full lg:w-[42%]">
                   <Media {...img} alt={img.alt || p.title} loading="eager" />
                 </div>
@@ -71,22 +75,24 @@ export function WorkScroller({ tag, title, lead, items }) {
                   <p className="muted text-[15px] leading-relaxed">{p.brief}</p>
                   <ul className="flex flex-wrap gap-1.5">
                     {p.did.map((d) => (
-                      <li key={d} className="rounded-full border border-ink/15 px-2.5 py-0.5 text-[13px]">
+                      <li key={d} className="rounded-full border border-ivory/20 px-2.5 py-0.5 text-[13px]">
                         {d}
                       </li>
                     ))}
                   </ul>
                   {p.stats && (
-                    <ul className="mt-1 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-ink/15 pt-3">
+                    <ul className="mt-1 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-ivory/15 pt-3">
                       {p.stats.map((st) => (
                         <li key={st.t} className="text-[13px] leading-snug">
-                          <span className="block font-display text-[19px] font-bold tracking-[-0.02em] text-ember">{st.n}</span>
+                          <span className="block font-display text-[19px] font-bold tracking-[-0.02em]">{st.n}</span>
                           {st.t}
                         </li>
                       ))}
                     </ul>
                   )}
-                  <GoArrow className="mt-auto" />
+                  <Button onClick={() => setOpen(p)} className="mt-auto min-h-[46px]! self-start px-5! text-[15px]!" aria-label={`${button}: ${p.title}`}>
+                    {button}
+                  </Button>
                 </div>
               </Box>
             </li>
@@ -94,10 +100,41 @@ export function WorkScroller({ tag, title, lead, items }) {
         })}
       </ul>
       <div className="wrap mt-8 hidden lg:block" aria-hidden="true">
-        <div className="h-px bg-ink/15">
+        <div className="h-px bg-ivory/15">
           <div className="work-bar h-px origin-left scale-x-0 bg-ember" />
         </div>
       </div>
+
+      {open && <Delivered project={open} heading={button} onClose={close} />}
     </section>
+  )
+}
+
+/** Pop-up with everything we made for one brand. */
+function Delivered({ project, heading, onClose }) {
+  return (
+    <Modal label={`${heading}: ${project.title}`} onClose={onClose} className="ivy relative w-[min(1100px,100%)] rounded-[24px] p-6 md:p-10">
+      <CloseButton dark onClick={onClose} className="absolute top-5 right-5" />
+      <p className="tag red pr-14">{heading}</p>
+      <h2 className="mt-3 pr-14">{project.title}</h2>
+      <p className="muted mt-3 max-w-[640px]">{project.brief}</p>
+      {project.stats && (
+        <ul className="mt-6 grid grid-cols-2 gap-4 border-y border-ink/15 py-5 md:grid-cols-4">
+          {project.stats.map((s) => (
+            <li key={s.t} className="text-[15px] leading-snug">
+              <span className="block font-display text-[28px] font-bold tracking-[-0.03em] text-ember">{s.n}</span>
+              {s.t}
+            </li>
+          ))}
+        </ul>
+      )}
+      <ul className="mt-6 flex flex-wrap justify-center gap-3 md:gap-4">
+        {(assets.deliveries[project.key] ?? []).map((im) => (
+          <li key={im.src} className="art aspect-[4/5]! w-[calc(50%-6px)] md:flex-1">
+            <Media {...im} />
+          </li>
+        ))}
+      </ul>
+    </Modal>
   )
 }

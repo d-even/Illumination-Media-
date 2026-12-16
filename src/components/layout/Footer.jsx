@@ -16,7 +16,6 @@ export function FooterCta({ label, title, text, service }) {
     <section className="wrap pt-[clamp(56px,7vw,96px)]" aria-label={label}>
       <Box
         onClick={() => openEnquiry({ service })}
-        arc={false}
         className="solid rv min-h-[340px] w-full justify-between p-[clamp(32px,4vw,64px)]!"
       >
         <img src={ring} alt="" aria-hidden="true" className="absolute top-7 right-[3%] -z-10 w-[150px] opacity-90 max-md:hidden" />
@@ -81,8 +80,7 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`${s.name} (opens in a new tab)`}
-                  arc={false}
-                  sig={false}
+                            sig={false}
                   className="grid! size-14 place-items-center rounded-2xl! p-0!"
                 >
                   <SocialIcon name={s.name} size={22} />

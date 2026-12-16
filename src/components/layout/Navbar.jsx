@@ -1,12 +1,25 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
-import wordmark from '../../assets/LogoMedia/5.png'
+import eventsLogo from '../../assets/brand/events-logo-light.png'
+import iconLogo from '../../assets/brand/icon-light.png'
+import mediaLogo from '../../assets/brand/wordmark-light.png'
 import { nav } from '../../data/site'
 import { setScrollLocked } from '../../lib/smoothScroll'
 import { useEnquiry } from '../enquiry/enquiryContext'
 import { ChevronDown, Close, Menu } from '../ui/Icons'
 
-/** Demo navbar: transparent at the top, glass once scrolled. The logo stays the same while scrolling. */
+const WIDE = 'h-auto w-[200px] max-sm:w-[170px]'
+
+/** Events and Media (with its Studio) show their own logo; every other page shows the "I" icon. */
+function Logo() {
+  const { pathname } = useLocation()
+  const section = pathname.split('/')[1]
+  if (section === 'events') return <img src={eventsLogo} alt="Illumination Events & Exhibitions" className={WIDE} />
+  if (section === 'media' || section === 'studio') return <img src={mediaLogo} alt="Illumination Media" className={WIDE} />
+  return <img src={iconLogo} alt="Illumination" className="h-12 w-auto" />
+}
+
+/** Demo navbar: transparent at the top, glass once scrolled. The logo follows the section you are in. */
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -27,7 +40,7 @@ export function Navbar() {
       <header className={`nav ${scrolled ? 's' : ''}`}>
         <div className="wrap flex items-center justify-between gap-5">
           <Link to="/" aria-label="Illumination Media home" className="block shrink-0">
-            <img src={wordmark} alt="Illumination Media" className="w-[200px] max-sm:w-[170px]" />
+            <Logo />
           </Link>
 
           <nav className="nl max-lg:hidden!" aria-label="Main">
@@ -132,7 +145,7 @@ function MobileMenu({ onClose, onContact }) {
   return (
     <div role="dialog" aria-modal="true" aria-label="Menu" className="fade fixed inset-0 z-[130] flex flex-col overflow-y-auto bg-ink px-[max(5vw,20px)] py-6">
       <div className="mb-7 flex items-center justify-between">
-        <img src={wordmark} alt="Illumination Media" className="w-[180px]" />
+        <Logo />
         <button
           type="button"
           onClick={onClose}

@@ -1,10 +1,9 @@
 import { lazy, Suspense } from 'react'
-import { Route, Routes } from 'react-router'
+import { Navigate, Route, Routes } from 'react-router'
 import { Layout } from './components/layout/Layout'
 import Home from './pages/Home'
 
 // Home loads with the first paint; other pages load when visited
-const About = lazy(() => import('./pages/About'))
 const Events = lazy(() => import('./pages/Events'))
 const Media = lazy(() => import('./pages/Media'))
 const Studio = lazy(() => import('./pages/Studio'))
@@ -17,7 +16,8 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="about" element={<About />} />
+          {/* The About page was retired; old links go to Home */}
+          <Route path="about" element={<Navigate to="/" replace />} />
           <Route path="events" element={<Events />} />
           <Route path="media" element={<Media />} />
           <Route path="studio" element={<Studio />} />

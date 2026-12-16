@@ -71,9 +71,6 @@ export const assets = {
   home: {
     heroDesktop: { ...slot('Hero background', '16:9, dark and atmospheric, min 2560 × 1440', 'Stage lights over a full audience'), src: homeBg },
     heroMobile: slot('Hero background (mobile)', '9:16, subject centred, min 1080 × 1920', 'Stage lights over a full audience'),
-    heroCard: img(bombayFlame, 'Chef flambéing a pan for Bombay House'),
-    showreelVideo: null, // MP4, 1920 × 1080 or 4K
-    showreelPoster: img(alchemyMotion, 'Motion-blurred runner from the Alchemy wellness campaign'),
     /** Photo gallery under the showreel */
     gallery: [
       img(bombayUnwind, 'Guests with cocktails at Bombay House'),
@@ -111,13 +108,36 @@ export const assets = {
   },
 
   media: {
-    reelVideo: null, // MP4 showreel
+    reelVideo: null, // MP4 showreel, 16:9. Until it is added, the stills below play as a loop
     reelPoster: img(alchemyMotion, 'Alchemy campaign still'),
+    /** Stand-in reel: one list per panel (phones show the first panel only) */
+    reelStills: [
+      [img(alchemyMotion, ''), img(facetteStore, ''), img(bombayCloche, '')],
+      [img(bombayFlame, ''), img(alchemyTherapy, ''), img(lumenPoster, '')],
+      [img(bombayKitchen, ''), img(alchemyRed, ''), img(bombayUnwind, '')],
+    ],
+    capabilities: {
+      content: img(bombayFlame, 'Chef flambéing a pan for Bombay House'),
+      art: img(moodHair, 'Black and white hair direction moodboard'),
+      social: img(bombayChat, 'Bombay House social post'),
+      paid: img(facetteStore, 'Facette facial bar interior'),
+      video: null, // MP4 for the moving tile, 4:3. Until then these stills loop
+      videoStills: [img(alchemyRed, ''), img(alchemyTherapy, ''), img(alchemyMotion, '')],
+    },
   },
 
   careers: {
     background: { ...slot('Careers background', '16:9, the crew at work'), src: careersBg },
     crew: img(teamGroup, 'The Illumination Media team'),
+  },
+
+  /** "Brands we've delivered" pop-up on Media, keyed by the `key` of each selected-work project */
+  deliveries: {
+    'bombay-house': [img(bombayCloche, 'Bombay House cloche and invitation'), img(bombayKitchen, 'Open kitchen at Bombay House'), img(bombayUnwind, 'Guests with cocktails at Bombay House'), img(bombayChat, 'Bombay House social post')],
+    'studio-lumen': [img(lumenCard, 'Studio Lumen brand card'), img(lumenPoster, 'Studio Lumen interior poster'), img(lumenSystem, 'Studio Lumen visual system')],
+    facette: [img(facetteStore, 'Facette facial bar interior'), img(facetteProduct, 'Facette skincare product shot'), img(facetteBeforeAfter, 'Facette before and after post'), img(facetteDerma, 'Facette dermaplaning post')],
+    'space-manager': [img(spaceReminder, 'Space Manager appointment reminder post'), img(spaceWhy, 'Space Manager "Why choose us" post'), img(spaceChill, 'Space Manager air conditioning post')],
+    alchemy: [img(alchemyMotion, 'Alchemy biohacking visual'), img(alchemyRed, 'Alchemy wellness technology visual'), img(alchemyTherapy, 'Alchemy red light therapy visual')],
   },
 
   /** Project images, keyed by the `key` of each project in the page data files */

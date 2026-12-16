@@ -19,10 +19,12 @@ export const socials = [
   { name: 'Facebook', href: 'https://facebook.com/' }, // [REPLACE]
 ]
 
+/** Group tagline, revealed on scroll on Home and Media. *Starred* words use the accent style. */
+export const tagline = 'Luminating businesses with *opportunities.*'
+
 /** Main navigation. `children` renders as a dropdown; Contact opens the enquiry pop-up. */
 export const nav = [
   { label: 'Home', to: '/' },
-  { label: 'About', to: '/about' },
   { label: 'Events', to: '/events' },
   {
     label: 'Media',
@@ -37,4 +39,4 @@ export const nav = [
 
 /** Options for the "Service" field in the enquiry form. */
 export const services = ['Events', 'Media', 'Branding', 'General enquiry']
-export const budgets = ['Prefer not to say', 'Under AED 20K', 'AED 20K–75K', 'AED 75K–250K', 'AED 250K+']
+export const budgets = ['Under AED 20K', 'AED 20K–75K', 'AED 75K–250K', 'AED 250K+']

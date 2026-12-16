@@ -1,29 +1,8 @@
-export const about = {
-  seo: {
-    title: 'About | Illumination Media',
-    description:
-      'Illumination Media is a creative group built around one belief: meaningful ideas, crafted with purpose, perform better than loud ones. Meet the team behind the work.',
-  },
-
-  hero: {
-    tag: 'About the group',
-    lines: ['Strategy-led.', 'Creative-first.', 'Unapologetically distinct.'],
-  },
-
+/** Company content shared by Home (vision, values, milestones) and Media (statement, team). */
+export const group = {
   // Revealed word by word on scroll. *Starred* words use the red italic accent.
   statement:
     'Built to stand apart. *Market* intelligence, creative *distinction* and commercial purpose, from first impression to commercial impact.',
-
-  story: {
-    tag: 'Our story',
-    title: 'The market has shaped us.',
-    paragraphs: [
-      'Our story began in the UAE in 2015, with work across ATL, BTL, retail, hospitality, events and broader brand communications. In 2021 we moved into a more concentrated digital, social-first model.',
-      'Today the group brings together Illumination Events & Exhibitions, Illumination Media for content, social and performance, and StudioByIllumination, our branding company. A UAE-grown perspective means we understand the expectations behind the brief: local behaviour, cultural context, commercial ambition and the details that make a brand feel at home here.',
-      'We work with no more than two active companies from the same industry at any one time, so we can guard ideas and give every partnership the thinking it deserves.',
-    ],
-    signoff: 'Locally fluent. Globally exacting.',
-  },
 
   vision: 'To illuminate brands through meaningful ideas, craft and communication.',
   mission: 'Distinctive creative thinking, grounded in strategy and execution, delivered by one team.',
@@ -37,12 +16,6 @@ export const about = {
       { title: 'Sharp', text: 'Clear thinking, tight craft and timings you can set a watch by.' },
       { title: 'Human', text: 'Smart, not self-important. We work with people, not tickets.' },
     ],
-  },
-
-  structure: {
-    tag: "How we're organised",
-    title: 'One group, three specialists.',
-    lead: 'StudioByIllumination sits inside Media, so brand, film and photography are planned together.',
   },
 
   team: {
@@ -68,11 +41,5 @@ export const about = {
       { year: '2021', title: 'Digital evolution', text: 'A move to a concentrated digital, social-first model with content, social and paid media in-house.' },
       { year: 'Now', title: 'Integrated direction', text: 'Think, make, move: strategy, craft and momentum from one connected team.' },
     ],
-  },
-
-  footerCta: {
-    label: 'Start a project',
-    title: 'Want to work with this team?',
-    text: 'Tell us what you are planning: events, media or branding. We reply within one working day.',
   },
 }

@@ -19,7 +19,6 @@ npm run lint
 | Route      | Page                 | What's on it |
 | ---------- | -------------------- | ------------ |
 | `/`        | Home | • Hero with a red spotlight that follows the mouse<br>• Marquee<br>• "The group" cards<br>• Showreel<br>• Selected work: slides sideways as you scroll on desktop, swipes on mobile |
-| `/about`   | About | • Centred statement that lights up word by word<br>• Our story<br>• Vision and mission<br>• Values<br>• Org chart<br>• Team<br>• Milestones |
 | `/events`  | Events | • Highlights<br>• Services<br>• How it works<br>• Filterable portfolio with project pop-ups |
 | `/media`   | Media | • Showreel<br>• Capabilities<br>• Portfolio<br>• StudioByIllumination teaser |
 | `/studio`  | StudioByIllumination | • Services<br>• Process<br>• Portfolio |

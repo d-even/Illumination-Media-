@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { budgets, contact, services } from '../../data/site'
-import { isEmail, submitForm, whatsappLink } from '../../lib/submit'
+import { isEmail, isPhone, submitForm, whatsappLink } from '../../lib/submit'
 import { Button } from '../ui/Button'
 import { WhatsApp } from '../ui/Icons'
 
@@ -10,13 +10,16 @@ const empty = (prefill) => ({
   phone: '',
   company: '',
   service: prefill?.service ?? services[0],
-  budget: budgets[0],
+  budget: '',
   message: prefill?.message ?? '',
 })
 
 function validate(v) {
   if (!v.name.trim()) return ['name', 'Add your name so we know who to reply to.']
   if (!isEmail(v.email)) return ['email', 'Enter an email like you@company.com.']
+  if (!isPhone(v.phone)) return ['phone', 'Add a phone or WhatsApp number we can reach you on.']
+  if (!v.company.trim()) return ['company', 'Add your company name.']
+  if (!v.budget) return ['budget', 'Choose a budget range.']
   if (v.message.trim().length < 10) return ['message', 'Tell us a little more about the project.']
   return null
 }
@@ -90,30 +93,27 @@ export function EnquiryForm({ prefill }) {
         <input id="e-email" name="email" type="email" autoComplete="email" required value={values.email} onChange={set('email')} aria-invalid={invalid('email')} />
       </div>
       <div className="fld">
-        <label htmlFor="e-phone">
-          Phone or WhatsApp <span className="opt">(optional)</span>
-        </label>
-        <input id="e-phone" name="phone" type="tel" autoComplete="tel" value={values.phone} onChange={set('phone')} />
+        <label htmlFor="e-phone">Phone or WhatsApp</label>
+        <input id="e-phone" name="phone" type="tel" autoComplete="tel" required value={values.phone} onChange={set('phone')} aria-invalid={invalid('phone')} />
       </div>
       <div className="fld">
-        <label htmlFor="e-company">
-          Company <span className="opt">(optional)</span>
-        </label>
-        <input id="e-company" name="company" autoComplete="organization" value={values.company} onChange={set('company')} />
+        <label htmlFor="e-company">Company</label>
+        <input id="e-company" name="company" autoComplete="organization" required value={values.company} onChange={set('company')} aria-invalid={invalid('company')} />
       </div>
       <div className="fld">
         <label htmlFor="e-service">Service</label>
-        <select id="e-service" name="service" value={values.service} onChange={set('service')}>
+        <select id="e-service" name="service" required value={values.service} onChange={set('service')}>
           {services.map((s) => (
             <option key={s}>{s}</option>
           ))}
         </select>
       </div>
       <div className="fld">
-        <label htmlFor="e-budget">
-          Budget <span className="opt">(optional)</span>
-        </label>
-        <select id="e-budget" name="budget" value={values.budget} onChange={set('budget')}>
+        <label htmlFor="e-budget">Budget</label>
+        <select id="e-budget" name="budget" required value={values.budget} onChange={set('budget')} aria-invalid={invalid('budget')}>
+          <option value="" disabled>
+            Select a budget
+          </option>
           {budgets.map((b) => (
             <option key={b}>{b}</option>
           ))}

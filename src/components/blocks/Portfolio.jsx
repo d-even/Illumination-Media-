@@ -36,7 +36,7 @@ export function Portfolio({ id = 'work', tag, title, lead, items, service }) {
             const img = projectImage(p.key, p.cat)
             return (
               <li key={p.key} className="flex">
-                <Box onClick={() => setOpen(p)} arc={false} go className="rv w-full p-4!" aria-label={`Open project: ${p.t}`}>
+                <Box onClick={() => setOpen(p)} go className="rv w-full p-4!" aria-label={`Open project: ${p.t}`}>
                   <div className="art zoom">
                     <Media {...img} alt={img.alt || p.t} />
                   </div>

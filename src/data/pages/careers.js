@@ -41,10 +41,4 @@ export const careers = {
     title: 'Send your application.',
     lead: 'We read every application and reply within two weeks.',
   },
-
-  footerCta: {
-    label: 'Careers',
-    title: 'Not hiring for your role yet?',
-    text: 'Send an open application above, or say hello. Good people are always worth meeting.',
-  },
 }

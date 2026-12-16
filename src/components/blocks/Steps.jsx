@@ -10,7 +10,7 @@ export function Steps({ id, tag, title, lead, steps }) {
         <ol className={steps.length === 3 ? 'g3' : 'g4'}>
           {steps.map((s, i) => (
             <li key={s.t} className="flex">
-              <Box arc={false} sig={false} className="static rv w-full" style={{ transitionDelay: `${i * 80}ms` }}>
+              <Box sig={false} className="static rv w-full" style={{ transitionDelay: `${i * 80}ms` }}>
                 <p className="font-display text-[56px] leading-none font-bold text-ember">{String(i + 1).padStart(2, '0')}</p>
                 <h3>{s.t}</h3>
                 <p className="muted">{s.d}</p>

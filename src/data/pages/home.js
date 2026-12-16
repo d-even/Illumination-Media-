@@ -6,10 +6,9 @@ export const home = {
   },
 
   hero: {
-    tag: 'Independent creative & digital agency · UAE, est. 2015',
-    lines: ['Make the work', 'impossible', 'to ignore.'],
-    accent: 'Creativity with intent.',
-    lead: 'Market intelligence. Creative distinction. Commercial purpose. A creative group for live events and exhibitions, content and social, and brand building, working as one team.',
+    tag: "How we're organised",
+    lines: ['One group,', 'three specialists.'],
+    lead: 'StudioByIllumination sits inside Media, so brand, film and photography are planned together.',
   },
 
   marquee: ['Brand positioning', 'Creative strategy', 'Photography & video', 'Social media', 'Paid media', 'Exhibitions', 'Brand activations', 'Identity systems'],
@@ -58,65 +57,9 @@ export const home = {
     ],
   },
 
-  showreel: {
-    tag: 'Showreel 2026',
-    title: 'Watch the reel',
-  },
-
-  work: {
-    tag: 'Selected work',
-    title: 'Results, project by project.',
-    lead: 'A few recent partnerships, with what we were asked for, what we did and what it delivered.',
-    items: [
-      {
-        key: 'bombay-house',
-        category: 'Dining & experience',
-        title: 'Bombay House',
-        brief: 'A taste of timeless tradition: a social-first expression of culture, warmth and culinary storytelling.',
-        did: ['Brand storytelling', 'Content direction', 'Digital expression', 'Lead generation'],
-        stats: [{ n: '745K', t: 'views from month 2' }, { n: '400K', t: 'non-follower views' }, { n: '750', t: 'qualified inquiries' }, { n: 'AED 9K', t: 'ad spend in 2 months' }],
-        to: '/media',
-      },
-      {
-        key: 'studio-lumen',
-        category: 'Design & interiors',
-        title: 'Studio Lumen',
-        brief: 'Space has a language: an architectural visual direction that lets materials, form and atmosphere carry the story.',
-        did: ['Brand system', 'Creative direction', 'Content styling'],
-        to: '/studio',
-      },
-      {
-        key: 'facette',
-        category: 'Beauty & wellness',
-        title: 'Facette facial bar',
-        brief: 'The art of feeling confident: a refined digital presence shaped around skin aesthetics, self-care and modern beauty.',
-        did: ['Visual storytelling', 'Content direction', 'Digital expression', 'Lead generation'],
-        stats: [{ n: '330K', t: 'views from month 2' }, { n: '94.5%', t: 'non-follower views' }, { n: '249', t: 'qualified inquiries' }, { n: 'AED 8.2K', t: 'ad spend in 2 months' }],
-        to: '/media',
-      },
-      {
-        key: 'space-manager',
-        category: 'Property & facility management',
-        title: 'Space Manager',
-        brief: 'Every space deserves better care: a modern digital presence built around reliability, precision and professional property care.',
-        did: ['Brand storytelling', 'Content direction', 'Digital expression', 'Lead generation'],
-        stats: [{ n: '122K', t: 'views from month 2' }, { n: '116K', t: 'non-follower views' }, { n: '268', t: 'qualified inquiries' }, { n: 'AED 5.9K', t: 'ad spend in 2 months' }],
-        to: '/media',
-      },
-      {
-        key: 'alchemy',
-        category: 'Wellness & visual storytelling',
-        title: 'Alchemy',
-        brief: 'One vision, many experiences: a bold visual direction for red light therapy and recovery technology.',
-        did: ['Creative direction', 'Social media', 'Visual storytelling', 'Digital content'],
-        to: '/media',
-      },
-    ],
-  },
-
   footerCta: {
     label: 'Start a project',
-    title: "Let's make it matter.",
+    title: "Let's talk about your next project.",
     text: 'The right partnership begins with a better conversation. We reply within one working day.',
   },
 }

@@ -29,7 +29,6 @@ import lumenPoster from '../assets/work/lumen-poster.jpg'
 import lumenSystem from '../assets/work/lumen-system.jpg'
 import market from '../assets/work/market.jpg'
 import moodHair from '../assets/work/moodboard-hair.jpg'
-import moodInteriors from '../assets/work/moodboard-interiors.jpg'
 import perspective from '../assets/work/perspective.jpg'
 import spaceChill from '../assets/work/space-chill.jpg'
 import spaceReminder from '../assets/work/space-reminder.jpg'
@@ -46,7 +45,6 @@ import educationPanel from '../assets/events/education-panel.jpg'
 import expoCrowd from '../assets/events/expo-crowd.jpg'
 import expoHall from '../assets/events/expo-hall.jpg'
 import expoTeam from '../assets/events/expo-team.jpg'
-import nakheelStand from '../assets/events/nakheel-stand.jpg'
 import realtyExpo from '../assets/events/realty-expo.jpg'
 import retailCrowd from '../assets/events/retail-crowd.jpg'
 import retailStalls from '../assets/events/retail-stalls.jpg'
@@ -71,21 +69,6 @@ export const assets = {
   home: {
     heroDesktop: { ...slot('Hero background', '16:9, dark and atmospheric, min 2560 × 1440', 'Stage lights over a full audience'), src: homeBg },
     heroMobile: slot('Hero background (mobile)', '9:16, subject centred, min 1080 × 1920', 'Stage lights over a full audience'),
-    /** Photo gallery under the showreel */
-    gallery: [
-      img(bombayUnwind, 'Guests with cocktails at Bombay House'),
-      img(expoHall, 'Visitors at an exhibition hall'),
-      img(facetteStore, 'Facette facial bar interior'),
-      img(lumenPoster, 'Studio Lumen interior poster'),
-      img(thurayaStand, 'Thuraya exhibition stand'),
-      img(alchemyRed, 'Red light therapy visual for Alchemy'),
-      img(bombayKitchen, 'Open kitchen at Bombay House'),
-      img(nakheelStand, 'Nakheel exhibition stand'),
-      img(facetteProduct, 'Facette skincare product shot'),
-      img(spaceReminder, 'Space Manager social post'),
-      img(moodInteriors, 'Interiors moodboard'),
-      img(retailTents, 'Outdoor retail exhibition'),
-    ],
   },
 
   about: {
@@ -93,12 +76,6 @@ export const assets = {
     story: img(teamGroup, 'The Illumination Media team'),
     market: img(market, 'Desert architecture'),
     perspective: img(perspective, 'Editorial fashion spread'),
-    team: [
-      slot('Portrait', 'Founder, 4:5, plain or dark background'),
-      slot('Portrait', 'Head of Events, 4:5'),
-      slot('Portrait', 'Head of Media, 4:5'),
-      slot('Portrait', 'Creative Director, 4:5'),
-    ],
   },
 
   events: {

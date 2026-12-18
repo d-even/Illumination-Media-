@@ -1,4 +1,4 @@
-/** Company content shared by Home (vision, values, milestones) and Media (statement, team). */
+/** Company content shared by Home (vision, values, milestones) and Media (statement). */
 export const group = {
   // Revealed word by word on scroll. *Starred* words use the red italic accent.
   statement:
@@ -15,19 +15,6 @@ export const group = {
       { title: 'Curious', text: 'We ask why before how, and learn your audience before we design for them.' },
       { title: 'Sharp', text: 'Clear thinking, tight craft and timings you can set a watch by.' },
       { title: 'Human', text: 'Smart, not self-important. We work with people, not tickets.' },
-    ],
-  },
-
-  team: {
-    tag: 'Leadership',
-    title: 'The people behind the work.',
-    lead: 'A small senior team that stays on your project from first call to final delivery.',
-    // [REPLACE] names; portraits go in src/data/assets.js (about.team)
-    people: [
-      { name: '[Name]', role: 'Founder and Managing Director' },
-      { name: '[Name]', role: 'Head of Events' },
-      { name: '[Name]', role: 'Head of Media' },
-      { name: '[Name]', role: 'Creative Director, StudioByIllumination' },
     ],
   },
 

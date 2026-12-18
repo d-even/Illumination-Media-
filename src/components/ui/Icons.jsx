@@ -26,30 +26,6 @@ export const ArrowRight = (p) => (
   </Svg>
 )
 
-export const ArrowUpRight = (p) => (
-  <Svg {...p}>
-    <path d="M7 17 17 7M8 7h9v9" />
-  </Svg>
-)
-
-export const ArrowUp = (p) => (
-  <Svg {...p}>
-    <path d="M12 20V4M6 10l6-6 6 6" />
-  </Svg>
-)
-
-export const Play = (p) => (
-  <Svg {...p}>
-    <path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none" />
-  </Svg>
-)
-
-export const Pause = (p) => (
-  <Svg {...p}>
-    <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none" />
-  </Svg>
-)
-
 export const ChevronDown = (p) => (
   <Svg {...p}>
     <path d="m6 9 6 6 6-6" />
@@ -59,18 +35,6 @@ export const ChevronDown = (p) => (
 export const Upload = (p) => (
   <Svg {...p}>
     <path d="M12 16V4M6 10l6-6 6 6M4 20h16" />
-  </Svg>
-)
-
-export const Plus = (p) => (
-  <Svg {...p}>
-    <path d="M12 5v14M5 12h14" />
-  </Svg>
-)
-
-export const Check = (p) => (
-  <Svg {...p}>
-    <path d="m5 12.5 4.5 4.5L19 7.5" />
   </Svg>
 )
 

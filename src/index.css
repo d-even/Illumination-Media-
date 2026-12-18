@@ -748,11 +748,6 @@
     transition: none !important;
   }
 }
-
-/* ------------------------------------------------------------------
-   Mouse pointer: brand ivory arrow. The dark outline keeps it visible
-   on the ivory sections. Unlayered, so it wins over component cursors.
-------------------------------------------------------------------- */
 @media (pointer: fine) {
   * {
     cursor:

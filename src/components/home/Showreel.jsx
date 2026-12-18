@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { prefersReducedMotion } from '../../lib/motion'
-import { Pause, Play } from '../ui/Icons'
 import { StillsLoop } from './StillsLoop'
 
 /**
@@ -33,14 +32,7 @@ export function Showreel({ video, poster, stills }) {
       )}
       {/* Keeps the navbar readable over bright footage */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-ink/85 to-transparent" />
-      <button
-        type="button"
-        onClick={() => setPlaying((p) => !p)}
-        aria-label={playing ? 'Pause showreel' : 'Play showreel'}
-        className="absolute bottom-6 left-[max(5vw,20px)] grid size-12 place-items-center rounded-full border border-ivory/40 bg-ink/50 backdrop-blur-sm transition-colors hover:border-ember hover:bg-ember"
-      >
-        {playing ? <Pause size={18} /> : <Play size={18} />}
-      </button>
+
     </section>
   )
 }

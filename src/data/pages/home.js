@@ -17,18 +17,6 @@ export const home = {
 
   marquee2: ['Events & exhibitions', 'Content & social', 'Brand building', 'Made in the UAE', 'Est. 2015', 'Lead generation'],
 
-  gallery: {
-    tag: 'Gallery',
-    title: 'A look at the work.',
-    lead: 'Stills from campaigns, content shoots, exhibitions and brand worlds we have built.',
-  },
-
-  clients: {
-    tag: 'In good company',
-    title: "Made in the UAE, for the UAE.",
-    lead: 'Across hospitality, retail, design, jewellery, healthcare, technology, education and beyond.',
-  },
-
   group: {
     tag: 'The group',
     title: 'One group. Three ways to make it matter.',

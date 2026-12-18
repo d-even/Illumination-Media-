@@ -4,7 +4,7 @@ import star from '../../assets/brand/star.png'
  * Two crossing ribbons of scrolling text (ivory and red), tilted in opposite directions.
  * Each pauses on hover; static for reduced motion.
  */
-export function Marquee({ items, items2 = items }) {
+export function Marquee({ items, items2 = items, label = 'What we do' }) {
   const ribbons = [
     { list: items, cls: 'bg-ivory text-ink', tilt: '-rotate-[4deg]', dir: 'normal', top: 'top-1/2 -translate-y-1/2' },
     { list: items2, cls: 'bg-ember text-ivory', tilt: 'rotate-[3deg]', dir: 'reverse', top: 'top-1/2 -translate-y-1/2' },
@@ -22,7 +22,7 @@ export function Marquee({ items, items2 = items }) {
   )
 
   return (
-    <section className="relative h-[clamp(190px,22vw,300px)] overflow-hidden" aria-label="What we do">
+    <section className="relative h-[clamp(190px,22vw,300px)] overflow-hidden" aria-label={label}>
       <p className="sr-only">{[...new Set([...items, ...items2])].join(', ')}</p>
       {ribbons.map((r, i) => (
         <div

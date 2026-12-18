@@ -35,11 +35,16 @@ export const media = {
     },
   },
 
+  clients: {
+    tag: 'In good company',
+    title: 'Brands we work with.',
+    },
+
   work: {
     button: "Brands we've delivered",
     tag: 'Selected work',
-    title: 'Results, project by project.',
-    lead: 'A few recent partnerships, with what we were asked for, what we did and what it delivered.',
+    title: 'Our projects',
+    lead: 'A few recent partnerships by sector, with what we were asked for, what we did and what it delivered.',
     items: [
       {
         key: 'bombay-house',

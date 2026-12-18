@@ -1,8 +1,8 @@
 import { CapabilitiesBento } from '../components/blocks/CapabilitiesBento'
-import { Steps } from '../components/blocks/Steps'
-import { TeamGrid } from '../components/blocks/TeamGrid'
+import { ServiceGrid, Steps } from '../components/blocks/Steps'
 import { WordReveal } from '../components/blocks/WordReveal'
 import { useEnquiry } from '../components/enquiry/enquiryContext'
+import { ClientMarquee } from '../components/home/ClientMarquee'
 import { Showreel } from '../components/home/Showreel'
 import { WorkScroller } from '../components/home/WorkScroller'
 import { FooterCta } from '../components/layout/Footer'
@@ -50,8 +50,16 @@ export default function MediaPage() {
         </div>
       </section>
 
-      <TeamGrid {...group.team} />
       <WorkScroller {...media.work} />
+      <ServiceGrid
+        id="studio-services"
+        {...studio.services}
+        tag="StudioByIllumination · What we do"
+        light={false}
+        square
+        onPick={(s) => openEnquiry({ service: 'Branding', message: `I'm interested in ${s.t.toLowerCase()}.` })}
+      />
+      <ClientMarquee {...media.clients} />
       <CapabilitiesBento
         {...media.capabilities}
         onPick={(c) => openEnquiry({ service: 'Media', message: `I'm interested in ${c.t.toLowerCase()}.` })}

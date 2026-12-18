@@ -26,10 +26,10 @@ export default function Events() {
           View portfolio
         </Button>
       </PageHero>
-      <div className="wrap -mt-6 mb-10">
+      <div className="wrap -mt-6">
         <img src={eventsLogo} alt="Illumination Events & Exhibitions" className="fade h-14 w-auto opacity-80" />
       </div>
-
+     
       <section className="wrap" aria-label="Event highlights">
         <ul className="g3">
           {assets.events.highlights.map((h) => (

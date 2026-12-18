@@ -3,10 +3,10 @@ import { prefersReducedMotion } from '../../lib/motion'
 import { StillsLoop } from './StillsLoop'
 
 /**
- * Full-screen, edge-to-edge showreel that plays muted in a loop.
+ * Edge-to-edge showreel that plays muted in a loop (full screen unless `className` sets a height).
  * Without a `video` file, `stills` (a list of photos per panel) loop instead.
  */
-export function Showreel({ video, poster, stills }) {
+export function Showreel({ video, poster, stills, className = 'h-svh' }) {
   const ref = useRef(null)
   const [playing, setPlaying] = useState(() => !prefersReducedMotion())
 
@@ -18,7 +18,7 @@ export function Showreel({ video, poster, stills }) {
   }, [playing])
 
   return (
-    <section className="relative h-svh w-full overflow-hidden bg-ink-2" aria-label="Showreel">
+    <section className={`relative w-full overflow-hidden bg-ink-2 ${className}`} aria-label="Showreel">
       {video ? (
         <video ref={ref} src={video} poster={poster?.src} muted loop playsInline className="h-full w-full object-cover" />
       ) : (

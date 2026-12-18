@@ -1,94 +1,56 @@
-import { PageHero } from '../components/blocks/PageHero'
+import { Opening } from '../components/blocks/Opening'
 import { Portfolio } from '../components/blocks/Portfolio'
 import { ServiceGrid, Steps } from '../components/blocks/Steps'
+import { TextSection } from '../components/blocks/TextSection'
 import { useEnquiry } from '../components/enquiry/enquiryContext'
 import { FooterCta } from '../components/layout/Footer'
 import { Box } from '../components/ui/Box'
-import { Button } from '../components/ui/Button'
 import { Media } from '../components/ui/Media'
 import { SectionHead } from '../components/ui/SectionHead'
 import { Seo } from '../components/ui/Seo'
 import { assets } from '../data/assets'
 import { events } from '../data/pages/events'
-import eventsLogo from '../assets/brand/events-logo-light.png'
 
+const SERVICE = 'Events'
+
+/** Events: Opening / About / Selected events / Services / Process / Team / Enquiry. */
 export default function Events() {
   const { openEnquiry } = useEnquiry()
-  const { about, stats, experience, team } = events
-  const service = events.footerCta.service
+  const { opening, team } = events
 
   return (
     <>
-      <Seo {...events.seo} />
-      <PageHero lines={events.hero.lines} lead={events.hero.lead} background={assets.events.background}>
-        <Button onClick={() => openEnquiry({ service })}>Plan your event</Button>
-        <Button href="#work" ghost arrow={false}>
-          View portfolio
-        </Button>
-      </PageHero>
-      <div className="wrap -mt-6">
-        <img src={eventsLogo} alt="Illumination Events & Exhibitions" className="fade h-14 w-auto opacity-80" />
-      </div>
-     
-      <section className="wrap" aria-label="Event highlights">
-        <ul className="g3">
-          {assets.events.highlights.map((h) => (
-            <li key={h.src} className="art rv">
-              <Media {...h} />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* About + numbers */}
-      <section className="sec" aria-labelledby="ev-about-title">
-        <div className="wrap grid gap-[clamp(32px,5vw,80px)] lg:grid-cols-2">
-          <div className="rv">
-            <p className="tag red">{about.tag}</p>
-            <h2 id="ev-about-title" className="mt-3.5">
-              {about.title}
-            </h2>
-            {about.paragraphs.map((p) => (
-              <p key={p.slice(0, 20)} className="muted mt-5">
-                {p}
-              </p>
-            ))}
-          </div>
-          <ul className="grid content-start gap-4">
-            {stats.map((s, i) => (
-              <li key={s.n} className="rv flex items-baseline gap-6 border-b border-ivory/12 pb-5" style={{ transitionDelay: `${i * 80}ms` }}>
-                <span className="font-display text-[clamp(44px,5vw,72px)] leading-none font-bold tracking-[-0.04em] text-ember">{s.n}</span>
-                <span className="muted">{s.t}</span>
+      <Seo />
+      <Opening
+        light
+        identity={opening.identity}
+        headline={opening.headline}
+        intro={opening.intro}
+        actions={[
+          { label: 'Plan an event', onClick: () => openEnquiry({ service: SERVICE }) },
+          { label: 'Explore our events', href: '#work', ghost: true },
+        ]}
+      >
+        <div className="wrap pb-[clamp(56px,7vw,96px)]">
+          <ul className="g3" aria-label="Event highlights">
+            {assets.events.highlights.map((h) => (
+              <li key={h.src} className="art rv">
+                <Media {...h} />
               </li>
             ))}
           </ul>
         </div>
-      </section>
+      </Opening>
 
+      <TextSection id="about-events" {...events.about} />
+      <Portfolio {...events.portfolio} service={SERVICE} />
       <ServiceGrid
         id="ev-services"
         {...events.services}
-        onPick={(s) => openEnquiry({ service, message: `I'm interested in ${s.t.toLowerCase()}.` })}
+        onPick={(s) => openEnquiry({ service: SERVICE, message: `Enquiry about ${s.t}.` })}
       />
       <Steps id="ev-process" {...events.process} />
-      <Portfolio {...events.portfolio} service={service} />
 
-      {/* Experience list */}
-      <section className="ivy sec" aria-labelledby="ev-exp-title">
-        <div className="wrap">
-          <SectionHead id="ev-exp-title" tag={experience.tag} title={experience.title} lead={experience.lead} />
-          <ul className="grid gap-x-10 md:grid-cols-2">
-            {experience.items.map((e) => (
-              <li key={e} className="rv flex gap-4 border-b border-ink/15 py-4 text-[17px]">
-                <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-ember" />
-                {e}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Core team */}
       <section className="sec" aria-labelledby="ev-team-title">
         <div className="wrap">
           <SectionHead id="ev-team-title" tag={team.tag} title={team.title} lead={team.lead} />

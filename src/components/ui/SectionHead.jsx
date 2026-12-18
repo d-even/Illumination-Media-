@@ -1,3 +1,5 @@
+import { Accent } from './Accent'
+
 /** Section heading row from the Demo: tag + h2 on the left, lead on the right. */
 export function SectionHead({ id, tag, title, lead, tagClass = 'red', className = '', children }) {
   return (
@@ -5,7 +7,7 @@ export function SectionHead({ id, tag, title, lead, tagClass = 'red', className 
       <div>
         {tag && <p className={`tag ${tagClass}`}>{tag}</p>}
         <h2 id={id} className={tag ? 'mt-3.5' : ''}>
-          {title}
+          {typeof title === 'string' ? <Accent text={title} /> : title}
         </h2>
       </div>
       {(lead || children) && (

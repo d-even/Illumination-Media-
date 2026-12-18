@@ -1,30 +1,27 @@
-import { Milestones } from '../components/blocks/Milestones'
-import { Values } from '../components/blocks/Values'
-import { VisionMission } from '../components/blocks/VisionMission'
-import { WordReveal } from '../components/blocks/WordReveal'
-import { GroupCards } from '../components/home/GroupCards'
-import { HomeHero } from '../components/home/HomeHero'
-import { Marquee } from '../components/home/Marquee'
+import { Opening } from '../components/blocks/Opening'
+import { TextSection } from '../components/blocks/TextSection'
 import { FooterCta } from '../components/layout/Footer'
 import { Seo } from '../components/ui/Seo'
-import { group } from '../data/pages/group'
+import { assets } from '../data/assets'
 import { home } from '../data/pages/home'
-import { tagline } from '../data/site'
 
+/** Group: Opening / Our story / Product launch example / Shared enquiry / Footer. */
 export default function Home() {
+  const { opening } = home
   return (
     <>
-      <Seo {...home.seo} />
-      <HomeHero />
-      {/* Large screens: the tagline grows in as you scroll. On phones it is already in the hero. */}
-      <div className="max-lg:hidden">
-        <WordReveal big text={tagline} label="Our tagline" />
-      </div>
-      <Marquee items={home.marquee} items2={home.marquee2} />
-      <GroupCards {...home.group} />
-      <VisionMission vision={group.vision} mission={group.mission} />
-      <Values {...group.values} />
-      <Milestones {...group.milestones} />
+      <Seo />
+      <Opening
+        size="group"
+        identity={opening.identity}
+        headline={opening.headline}
+        breakOn="phone"
+        intro={opening.intro}
+        actions={opening.actions.map((a) => ({ ...a, ghost: true }))}
+        background={assets.home.heroDesktop.src}
+      />
+      <TextSection id="story" {...home.story} image={assets.about.story} light />
+      <TextSection id="together" {...home.together} />
       <FooterCta {...home.footerCta} />
     </>
   )

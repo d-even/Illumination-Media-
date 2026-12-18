@@ -3,7 +3,7 @@ import { contact } from '../../data/site'
 import { whatsappLink } from '../../lib/submit'
 import { WhatsApp } from '../ui/Icons'
 
-const href = whatsappLink(contact.whatsappNumber, ["Hi Illumination Media, I'd like to plan something with you."])
+const href = whatsappLink(contact.whatsappNumber)
 
 /** Floating WhatsApp shortcut, the fastest route to an enquiry on mobile. Appears once the visitor scrolls. */
 export function WhatsAppButton() {

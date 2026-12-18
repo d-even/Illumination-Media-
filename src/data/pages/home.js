@@ -1,55 +1,38 @@
+/** Group homepage copy, from "Illumination Group Website Copy and Developer Guide" (pp. 4–5). */
 export const home = {
-  seo: {
-    title: 'Illumination Media | Events, Media & Branding',
-    description:
-      'Illumination Media is a creative group for live events, film and photography, and branding through StudioByIllumination. Make the work impossible to ignore.',
+  opening: {
+    identity: 'Illumination Group',
+    // "Loud." in lime Palatino italic, moved to line two on phones only
+    headline: 'Out and\n*Loud.*',
+    intro: 'We design the exhibition stand you walk into, the launch you talk about and the campaign you send to a friend.',
+    actions: [
+      { label: 'Illumination Events', to: '/events' },
+      { label: 'Illumination Media', to: '/media' },
+    ],
   },
 
-  hero: {
-    tag: "How we're organised",
-    lines: ['One group,', 'three specialists.'],
-    lead: 'StudioByIllumination sits inside Media, so brand, film and photography are planned together.',
-    // Small line under the tagline in the mobile hero
-    sub: 'A Dubai creative group for a brighter tomorrow.',
+  story: {
+    label: '01 / Our story',
+    title: 'It started *in a room.*',
+    paragraphs: [
+      'Our parent company, Illumination Events & Exhibitions, brings people together at trade shows and conferences. Media takes those conversations beyond the exhibition floor.',
+      'We formed Illumination Media in 2021 and began operating in 2023. Today, the two teams work side by side on everything from the invitation to the campaign that follows.',
+    ],
   },
 
-  marquee: ['Brand positioning', 'Creative strategy', 'Photography & video', 'Social media', 'Paid media', 'Exhibitions', 'Brand activations', 'Identity systems'],
-
-  marquee2: ['Events & exhibitions', 'Content & social', 'Brand building', 'Made in the UAE', 'Est. 2015', 'Lead generation'],
-
-  group: {
-    tag: 'The group',
-    title: 'One group. Three ways to make it matter.',
-    lead: 'Bring us one brief or all three. Strategy, creative and production sit under one roof, so nothing is lost in hand-offs.',
-    items: [
-      {
-        to: '/events',
-        tag: 'Events',
-        title: 'Illumination Events & Exhibitions',
-        logo: true,
-        text: 'Trade fairs, exhibitions, conferences and brand activations across the Middle East since 2003.',
-        list: ['Exhibitions', 'Conferences', 'Activations'],
-      },
-      {
-        to: '/media',
-        tag: 'Media',
-        title: 'Illumination Media',
-        text: 'Photography and video, social media management, paid media and influencer campaigns that move the numbers.',
-        list: ['Content', 'Social', 'Paid media'],
-      },
-      {
-        to: '/studio',
-        tag: 'Branding, part of Media',
-        title: 'StudioByIllumination',
-        text: 'Brand strategy, identity, packaging and social branding for businesses that want to be remembered.',
-        list: ['Strategy', 'Identity', 'Packaging'],
-      },
+  together: {
+    label: '02 / Working together',
+    title: 'Take a *product launch.*',
+    paragraphs: [
+      'Events maps the route from the entrance to the first demonstration. Media turns the question everyone asks at the demo into the opening line of the next campaign.',
     ],
   },
 
   footerCta: {
-    label: 'Start a project',
-    title: "Let's talk about your next project.",
-    text: 'The right partnership begins with a better conversation. We reply within one working day.',
+    label: '03 / Shared enquiry',
+    title: 'Planning something that needs both teams?',
+    text: "Send one brief. We'll bring the right people to the first conversation.",
+    service: 'Both teams',
+    button: 'Brief both teams',
   },
 }

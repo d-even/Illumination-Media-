@@ -9,7 +9,7 @@ import { SectionHead } from '../ui/SectionHead'
 
 /**
  * Filterable project grid (Demo "Gallery"). Each card opens a detail pop-up
- * with the brief, what we did, and a shortcut to enquire about something similar.
+ * with the brief, our approach, the result (when confirmed) and a link to discuss a similar project.
  */
 export function Portfolio({ id = 'work', tag, title, lead, items, service }) {
   const cats = useMemo(() => ['All', ...new Set(items.map((p) => p.cat))], [items])
@@ -64,13 +64,13 @@ export function Portfolio({ id = 'work', tag, title, lead, items, service }) {
               {[open.cat, open.loc, open.year].filter(Boolean).join(' · ')}
             </p>
             <h2 className="text-[clamp(28px,3vw,40px)]!">{open.t}</h2>
-            <p className="muted text-base">Client: {open.client}</p>
+            {open.client && <p className="muted text-base">Client: {open.client}</p>}
             <div>
               <p className="tag mb-2">The brief</p>
               <p>{open.brief}</p>
             </div>
             <div>
-              <p className="tag mb-2">What we did</p>
+              <p className="tag mb-2">Our approach</p>
               <ul className="flex flex-col gap-1.5">
                 {open.did.map((d) => (
                   <li key={d} className="flex gap-3">
@@ -80,14 +80,21 @@ export function Portfolio({ id = 'work', tag, title, lead, items, service }) {
                 ))}
               </ul>
             </div>
+            {/* Shown only once the result is confirmed */}
+            {open.result && (
+              <div>
+                <p className="tag mb-2">The result</p>
+                <p>{open.result}</p>
+              </div>
+            )}
             <Button
               className="mt-auto self-start"
               onClick={() => {
                 setOpen(null)
-                openEnquiry({ service, message: `I'd like to plan something similar to "${open.t}".` })
+                openEnquiry({ service, message: `I'd like to discuss a project similar to ${open.t}.` })
               }}
             >
-              Plan something similar
+              Discuss a similar project
             </Button>
           </div>
         </Modal>

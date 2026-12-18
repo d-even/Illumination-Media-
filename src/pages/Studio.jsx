@@ -1,36 +1,40 @@
-import studioLogo from '../assets/brand/creative-studio-light.png'
-import { PageHero } from '../components/blocks/PageHero'
+import { Opening } from '../components/blocks/Opening'
 import { Portfolio } from '../components/blocks/Portfolio'
-import { ServiceGrid, Steps } from '../components/blocks/Steps'
+import { ServiceGrid } from '../components/blocks/Steps'
+import { TextSection } from '../components/blocks/TextSection'
 import { useEnquiry } from '../components/enquiry/enquiryContext'
 import { FooterCta } from '../components/layout/Footer'
-import { Button } from '../components/ui/Button'
 import { Seo } from '../components/ui/Seo'
 import { studio } from '../data/pages/studio'
 
+const SERVICE = 'Branding'
+
+/** Studio: Opening / Services / Process / Selected identities / Enquiry. */
 export default function Studio() {
   const { openEnquiry } = useEnquiry()
-  const service = studio.footerCta.service
+  const { opening } = studio
 
   return (
     <>
-      <Seo {...studio.seo} />
-      <PageHero lines={studio.hero.lines} lead={studio.hero.lead}>
-        <Button onClick={() => openEnquiry({ service })}>Build your brand</Button>
-        <Button href="#work" ghost arrow={false}>
-          View portfolio
-        </Button>
-      </PageHero>
-      <div className="wrap -mt-6 mb-4">
-        <img src={studioLogo} alt="StudioByIllumination" className="fade h-14 w-auto opacity-80" />
-      </div>
+      <Seo />
+      <Opening
+        light
+        identity={opening.identity}
+        headline={opening.headline}
+        intro={opening.intro}
+        actions={[
+          { label: 'Start a brand project', onClick: () => openEnquiry({ service: SERVICE }) },
+          { label: 'Explore Studio work', href: '#work', ghost: true },
+        ]}
+      />
       <ServiceGrid
         id="st-services"
         {...studio.services}
-        onPick={(s) => openEnquiry({ service, message: `I'm interested in ${s.t.toLowerCase()}.` })}
+        light={false}
+        onPick={(s) => openEnquiry({ service: SERVICE, message: `Enquiry about ${s.t}.` })}
       />
-      <Steps id="st-process" {...studio.process} />
-      <Portfolio {...studio.portfolio} service={service} />
+      <TextSection id="st-process" {...studio.process} light />
+      <Portfolio {...studio.portfolio} service={SERVICE} />
       <FooterCta {...studio.footerCta} />
     </>
   )

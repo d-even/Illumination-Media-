@@ -9,11 +9,11 @@ const pics = assets.media.capabilities
  * `intro` renders above the grid, inside the same section.
  * Clicking a tile opens the enquiry for that capability.
  */
-export function CapabilitiesBento({ tag, title, items, onPick, intro }) {
+export function CapabilitiesBento({ tag, title, lead, items, onPick, intro }) {
   const { strategy, content, art, social, paid, analytics } = items
 
   return (
-    <section id="capabilities" className="ivy sec" {...(title ? { 'aria-labelledby': 'capabilities-title' } : { 'aria-label': 'Our capabilities' })}>
+    <section id="capabilities" className="ivy sec" {...(title ? { 'aria-labelledby': 'capabilities-title' } : { 'aria-label': tag || 'What we do' })}>
       {intro && <div className="wrap mb-[clamp(56px,7vw,110px)]">{intro}</div>}
       <div className="mx-auto grid max-w-[1480px] gap-5 px-[max(3vw,20px)] sm:grid-cols-2 lg:grid-cols-[1.1fr_1.35fr_0.85fr_1fr]">
         <div className="flex flex-col gap-8 max-lg:order-2">
@@ -22,9 +22,10 @@ export function CapabilitiesBento({ tag, title, items, onPick, intro }) {
         </div>
 
         <div className="flex flex-col gap-6 max-lg:order-1 sm:max-lg:col-span-2">
-          {(tag || title) && (
+          {(tag || title || lead) && (
             <div className="rv">
               {tag && <p className="tag red">{tag}</p>}
+              {lead && <p className="lead mt-4 text-stone-dark">{lead}</p>}
               {title && (
                 <h2 id="capabilities-title" className="mt-3 text-[clamp(44px,5vw,84px)]! leading-[0.92]! tracking-[-0.05em]! uppercase">
                   {title}

@@ -1,14 +1,25 @@
-import { PageHero } from '../components/blocks/PageHero'
 import { Button } from '../components/ui/Button'
 import { Seo } from '../components/ui/Seo'
 
 export default function NotFound() {
   return (
     <>
-      <Seo title="Page not found | Illumination Media" description="This page doesn't exist. Head back to the Illumination Media home page." />
-      <PageHero tag="404" lines={['This page took', 'an early exit.']} lead="The link may be old or mistyped. Everything else is where you left it.">
-        <Button to="/">Back to home</Button>
-      </PageHero>
+      <Seo notFound />
+      <header className="wrap pt-[clamp(140px,16vw,180px)] pb-[clamp(64px,8vw,110px)]">
+        <p className="tag fade">404</p>
+        <h1 className="fade mt-6 max-w-[900px]">
+          This page has moved or <span className="accent">no longer exists.</span>
+        </h1>
+        <div className="actions fade mt-10" style={{ animationDelay: '0.3s' }}>
+          <Button to="/">Back to Illumination Group</Button>
+          <Button to="/events" ghost>
+            Explore Events
+          </Button>
+          <Button to="/media" ghost>
+            Explore Media
+          </Button>
+        </div>
+      </header>
     </>
   )
 }

@@ -3,6 +3,8 @@ import { Link, NavLink, useLocation } from 'react-router'
 import eventsLogo from '../../assets/brand/events-logo-light.png'
 import iconLogo from '../../assets/brand/icon-light.png'
 import mediaLogo from '../../assets/brand/wordmark-light.png'
+import eventsDark from '../../assets/Logo EVENT/2.png'
+import mediaDark from '../../assets/LogoMedia/2.png'
 import { nav } from '../../data/site'
 import { setScrollLocked } from '../../lib/smoothScroll'
 import { useEnquiry } from '../enquiry/enquiryContext'
@@ -10,13 +12,13 @@ import { ChevronDown, Close, Menu } from '../ui/Icons'
 
 const WIDE = 'h-auto w-[200px] max-sm:w-[170px]'
 
-/** Events and Media (with its Studio) show their own logo; every other page shows the "I" icon. */
-function Logo() {
+/** Events and Media (with its Studio) show their own logo; every other page shows the Group "I" icon. */
+function Logo({ dark = false }) {
   const { pathname } = useLocation()
   const section = pathname.split('/')[1]
-  if (section === 'events') return <img src={eventsLogo} alt="Illumination Events & Exhibitions" className={WIDE} />
-  if (section === 'media' || section === 'studio') return <img src={mediaLogo} alt="Illumination Media" className={WIDE} />
-  return <img src={iconLogo} alt="Illumination" className="h-12 w-auto" />
+  if (section === 'events') return <img src={dark ? eventsDark : eventsLogo} alt="Illumination Events & Exhibitions" className={WIDE} />
+  if (section === 'media' || section === 'studio') return <img src={dark ? mediaDark : mediaLogo} alt="Illumination Media" className={WIDE} />
+  return <img src={iconLogo} alt="Illumination Group" className="h-12 w-auto" />
 }
 
 /** Demo navbar: transparent at the top, glass once scrolled. The logo follows the section you are in. */
@@ -24,6 +26,9 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const { openEnquiry } = useEnquiry()
+  const { pathname } = useLocation()
+  // Events and Studio open on ivory: dark text and logos until the bar turns to glass
+  const light = !scrolled && ['events', 'studio'].includes(pathname.split('/')[1])
 
   useEffect(() => {
     const onScroll = () => {
@@ -37,10 +42,10 @@ export function Navbar() {
 
   return (
     <>
-      <header className={`nav ${scrolled ? 's' : ''}`}>
+      <header className={`nav ${scrolled ? 's' : ''} ${light ? 'lt' : ''}`}>
         <div className="wrap flex items-center justify-between gap-5">
-          <Link to="/" aria-label="Illumination Media home" className="block shrink-0">
-            <Logo />
+          <Link to="/" aria-label="Illumination Group home" className="block shrink-0">
+            <Logo dark={light} />
           </Link>
 
           <nav className="nl max-lg:hidden!" aria-label="Main">
@@ -55,7 +60,7 @@ export function Navbar() {
             onClick={() => setMenuOpen(true)}
             aria-label="Open menu"
             aria-expanded={menuOpen}
-            className="grid size-12 place-items-center rounded-full border border-ivory/25 lg:hidden"
+            className={`grid size-12 place-items-center rounded-full border lg:hidden ${light ? 'border-ink/30 text-ink' : 'border-ivory/25'}`}
           >
             <Menu />
           </button>

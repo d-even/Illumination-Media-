@@ -1,12 +1,5 @@
-/** Company content shared by Home (vision, values, milestones) and Media (statement). */
+/** Group values, shown on Careers. */
 export const group = {
-  // Revealed word by word on scroll. *Starred* words use the red italic accent.
-  statement:
-    'Built to stand apart. *Market* intelligence, creative *distinction* and commercial purpose, from first impression to commercial impact.',
-
-  vision: 'To illuminate brands through meaningful ideas, craft and communication.',
-  mission: 'Distinctive creative thinking, grounded in strategy and execution, delivered by one team.',
-
   values: {
     title: 'What we value',
     lead: 'Four words we hire for, brief with and check our work against.',
@@ -15,18 +8,6 @@ export const group = {
       { title: 'Curious', text: 'We ask why before how, and learn your audience before we design for them.' },
       { title: 'Sharp', text: 'Clear thinking, tight craft and timings you can set a watch by.' },
       { title: 'Human', text: 'Smart, not self-important. We work with people, not tickets.' },
-    ],
-  },
-
-  milestones: {
-    tag: 'Our evolution',
-    title: 'How we got here.',
-    lead: 'UAE-rooted. Market-led.',
-    items: [
-      { year: '2003', title: 'Events & exhibitions', text: 'Illumination Events runs its first exhibitions, going on to deliver over 75 expos across the Middle East.' },
-      { year: '2015', title: 'Broad marketing roots', text: 'Illumination Media starts in the UAE across ATL, BTL, retail, hospitality and brand communications.' },
-      { year: '2021', title: 'Digital evolution', text: 'A move to a concentrated digital, social-first model with content, social and paid media in-house.' },
-      { year: 'Now', title: 'Integrated direction', text: 'Think, make, move: strategy, craft and momentum from one connected team.' },
     ],
   },
 }

@@ -1,70 +1,70 @@
+import studioLogo from '../assets/brand/creative-studio-light.png'
 import { CapabilitiesBento } from '../components/blocks/CapabilitiesBento'
-import { ServiceGrid, Steps } from '../components/blocks/Steps'
-import { WordReveal } from '../components/blocks/WordReveal'
+import { Opening } from '../components/blocks/Opening'
+import { Steps } from '../components/blocks/Steps'
+import { TextSection } from '../components/blocks/TextSection'
 import { useEnquiry } from '../components/enquiry/enquiryContext'
 import { ClientMarquee } from '../components/home/ClientMarquee'
 import { Showreel } from '../components/home/Showreel'
 import { WorkScroller } from '../components/home/WorkScroller'
 import { FooterCta } from '../components/layout/Footer'
-import { Media } from '../components/ui/Media'
+import { Box } from '../components/ui/Box'
+import { Button } from '../components/ui/Button'
 import { Seo } from '../components/ui/Seo'
 import { assets } from '../data/assets'
-import { group } from '../data/pages/group'
 import { media } from '../data/pages/media'
-import { studio } from '../data/pages/studio'
-import { tagline } from '../data/site'
 
+const SERVICE = 'Media'
+
+/** Media: Opening / Selected work / Capabilities / About / Process / Studio / Enquiry. */
 export default function MediaPage() {
   const { openEnquiry } = useEnquiry()
   const { reelVideo, reelPoster, reelStills } = assets.media
-  const { story } = media
+  const { opening, studio } = media
 
   return (
     <>
-      <Seo {...media.seo} />
-      <h1 className="sr-only">
-        {media.hero.tag}: {media.hero.title}
-      </h1>
-      <Showreel video={reelVideo} poster={reelPoster} stills={reelStills} />
-      <WordReveal big text={tagline} label="Our tagline" />
-      <WordReveal text={group.statement} label="What we believe" />
+      <Seo />
+      <Opening
+        identity={opening.identity}
+        headline={opening.headline}
+        intro={opening.intro}
+        actions={[
+          { label: 'Explore our work', href: '#work' },
+          { label: 'Brief Media', ghost: true, onClick: () => openEnquiry({ service: SERVICE }) },
+        ]}
+      >
+        {/* The montage sits under the copy, so the headline shows before the reel loads */}
+        <Showreel video={reelVideo} poster={reelPoster} stills={reelStills} className="h-[min(80svh,760px)]" />
+      </Opening>
 
-      {/* Team photo left, story right (from the old About page) */}
-      <section className="sec" aria-labelledby="story-title">
-        <div className="wrap grid items-center gap-[clamp(32px,5vw,80px)] lg:grid-cols-2">
-          <div className="art rv aspect-[4/3]! rounded-[22px]!">
-            <Media {...assets.about.story} />
-          </div>
-          <div className="rv">
-            <p className="tag red">{story.tag}</p>
-            <h2 id="story-title" className="mt-3.5">
-              {story.title}
-            </h2>
-            {story.paragraphs.map((p) => (
-              <p key={p.slice(0, 20)} className="muted mt-5">
-                {p}
-              </p>
-            ))}
-            <p className="pal acc mt-8">{story.signoff}</p>
-          </div>
-        </div>
-      </section>
-
-      <WorkScroller {...media.work} />
-      <ServiceGrid
-        id="studio-services"
-        {...studio.services}
-        tag="StudioByIllumination · What we do"
-        light={false}
-        square
-        onPick={(s) => openEnquiry({ service: 'Branding', message: `I'm interested in ${s.t.toLowerCase()}.` })}
-      />
+      <WorkScroller {...media.work} service={SERVICE} />
       <ClientMarquee {...media.clients} />
       <CapabilitiesBento
         {...media.capabilities}
-        onPick={(c) => openEnquiry({ service: 'Media', message: `I'm interested in ${c.t.toLowerCase()}.` })}
+        onPick={(c) => openEnquiry({ service: SERVICE, message: `Enquiry about ${c.t}.` })}
       />
-      <Steps id="media-process" {...studio.process} />
+      <TextSection id="about-media" {...media.about} />
+      <Steps id="media-process" {...media.process} />
+
+      {/* Studio by Illumination, the branding team inside Media */}
+      <section className="pb-[clamp(24px,3vw,40px)]" aria-labelledby="media-studio-title">
+        <div className="wrap">
+          <Box sig={false} className="static rv gap-6! md:flex-row! md:items-end md:justify-between">
+            <div className="max-w-[675px]">
+              <img src={studioLogo} alt="" aria-hidden="true" className="mb-6 h-10 w-auto" />
+              <p id="media-studio-title" className="tag red">
+                {studio.label}
+              </p>
+              <p className="lead mt-4">{studio.text}</p>
+            </div>
+            <Button to="/studio" className="shrink-0">
+              {studio.button}
+            </Button>
+          </Box>
+        </div>
+      </section>
+
       <FooterCta {...media.footerCta} />
     </>
   )

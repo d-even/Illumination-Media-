@@ -1,10 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router'
+import { useCallback, useRef, useState } from 'react'
 import { assets, projectImage } from '../../data/assets'
 import { gsap, MQ, ScrollTrigger, useGSAP } from '../../lib/motion'
 import { Box } from '../ui/Box'
 import { Button } from '../ui/Button'
-import { ChevronDown } from '../ui/Icons'
+import { useEnquiry } from '../enquiry/enquiryContext'
 import { Media } from '../ui/Media'
 import { CloseButton, Modal } from '../ui/Modal'
 import { SectionHead } from '../ui/SectionHead'
@@ -12,11 +11,11 @@ import { SectionHead } from '../ui/SectionHead'
 /**
  * Selected work. On desktop the section pins (sized to exactly one screen, so nothing is cut off)
  * and the wide cards slide sideways as you scroll down;
- * on touch screens it's a native swipeable row. The button on each card opens a small menu:
- * what we delivered for that brand, or StudioByIllumination.
+ * on touch screens it's a native swipeable row. "View project" opens the brief, our approach
+ * and (only when there is evidence) the result, with a link to discuss a similar project.
  * Cards are headed by sector (e.g. Dining & experience); the brand's name only shows in the pop-up.
  */
-export function WorkScroller({ tag, title, lead, items, button }) {
+export function WorkScroller({ id = 'work', tag, title, lead, items, button = 'View project', service }) {
   const ref = useRef(null)
   const [open, setOpen] = useState(null)
   const close = useCallback(() => setOpen(null), [])
@@ -58,7 +57,7 @@ export function WorkScroller({ tag, title, lead, items, button }) {
   )
 
   return (
-    <section id="work" ref={ref} className="ivy overflow-hidden py-[clamp(72px,9vw,120px)] [--work-h:clamp(420px,calc(100svh-290px),540px)] lg:flex lg:h-svh lg:flex-col lg:justify-center lg:py-10" aria-labelledby="work-title">
+    <section id={id} ref={ref} className="ivy overflow-hidden py-[clamp(72px,9vw,120px)] [--work-h:clamp(420px,calc(100svh-290px),540px)] lg:flex lg:h-svh lg:flex-col lg:justify-center lg:py-10" aria-labelledby="work-title">
       <div className="wrap w-full">
         <SectionHead id="work-title" tag={tag} title={title} lead={lead} className="mb-8!" />
       </div>
@@ -84,17 +83,9 @@ export function WorkScroller({ tag, title, lead, items, button }) {
                       </li>
                     ))}
                   </ul>
-                  {p.stats && (
-                    <ul className="mt-1 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-ink/15 pt-3">
-                      {p.stats.map((st) => (
-                        <li key={st.t} className="text-[13px] leading-snug">
-                          <span className="block font-display text-[19px] font-bold tracking-[-0.02em]">{st.n}</span>
-                          {st.t}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  <BrandMenu label={button} title={p.category} onDelivered={() => setOpen(p)} />
+                  <Button onClick={() => setOpen(p)} className="mt-auto min-h-[46px]! self-start px-5! text-[15px]!" aria-label={`${button}: ${p.category}`}>
+                    {button}
+                  </Button>
                 </div>
               </Box>
             </li>
@@ -107,91 +98,47 @@ export function WorkScroller({ tag, title, lead, items, button }) {
         </div>
       </div>
 
-      {open && <Delivered project={open} heading={button} onClose={close} />}
+      {open && <Project project={open} service={service} onClose={close} />}
     </section>
   )
 }
 
-/** "Brands we've delivered" button with a menu that opens upward (the card clips anything below it). */
-function BrandMenu({ label, title, onDelivered }) {
-  const [menu, setMenu] = useState(false)
-  const ref = useRef(null)
-
-  useEffect(() => {
-    if (!menu) return
-    const onDown = (e) => !ref.current?.contains(e.target) && setMenu(false)
-    const onKey = (e) => e.key === 'Escape' && setMenu(false)
-    document.addEventListener('pointerdown', onDown)
-    document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('pointerdown', onDown)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [menu])
-
-  const item = 'block w-full rounded-[12px] px-4 py-3.5 text-left transition-colors hover:bg-ink hover:text-ivory'
-
-  return (
-    <div ref={ref} className="relative mt-auto self-start" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setMenu(false)}>
-      {menu && (
-        <div className="dd absolute bottom-full left-0 z-10 mb-2.5 w-[min(280px,70vw)]!">
-          <button
-            type="button"
-            className={item}
-            onClick={() => {
-              setMenu(false)
-              onDelivered()
-            }}
-          >
-            <span className="tag block">What we delivered</span>
-            <span className="mt-1 block text-[15px]">See the brand and the work</span>
-          </button>
-          <Link to="/studio" className={item}>
-            <span className="tag red block">StudioByIllumination</span>
-            <span className="mt-1 block text-[15px]">Our branding company</span>
-          </Link>
-        </div>
-      )}
-      <Button
-        onClick={() => setMenu((m) => !m)}
-        arrow={false}
-        className="min-h-[46px]! px-5! text-[15px]!"
-        aria-expanded={menu}
-        aria-haspopup="true"
-        aria-label={`${label}: ${title}`}
-      >
-        {label}
-        <ChevronDown size={16} className={`transition-transform duration-300 ${menu ? '' : 'rotate-180'}`} />
-      </Button>
+/** Project pop-up: the brief, our approach, the result (hidden without evidence), the work, and a next step. */
+function Project({ project, service, onClose }) {
+  const { openEnquiry } = useEnquiry()
+  const block = (label, body) => (
+    <div>
+      <p className="tag red mb-2">{label}</p>
+      {body}
     </div>
   )
-}
 
-/** Pop-up with everything we made for one brand. */
-function Delivered({ project, heading, onClose }) {
   return (
-    <Modal label={`${heading}: ${project.title}`} onClose={onClose} className="ivy relative w-[min(1100px,100%)] rounded-[24px] p-6 md:p-10">
+    <Modal label={project.title} onClose={onClose} className="ivy relative w-[min(1100px,100%)] rounded-[24px] p-6 md:p-10">
       <CloseButton dark onClick={onClose} className="absolute top-5 right-5" />
-      <p className="tag red pr-14">{project.category}</p>
+      <p className="tag pr-14">{project.category}</p>
       <h2 className="mt-3 pr-14">{project.title}</h2>
-      <p className="muted mt-3 max-w-[640px]">{project.brief}</p>
-      {project.stats && (
-        <ul className="mt-6 grid grid-cols-2 gap-4 border-y border-ink/15 py-5 md:grid-cols-4">
-          {project.stats.map((s) => (
-            <li key={s.t} className="text-[15px] leading-snug">
-              <span className="block font-display text-[28px] font-bold tracking-[-0.03em] text-ember">{s.n}</span>
-              {s.t}
-            </li>
-          ))}
-        </ul>
-      )}
-      <ul className="mt-6 flex flex-wrap justify-center gap-3 md:gap-4">
+      <div className="mt-6 grid gap-6 md:grid-cols-3">
+        {block('The brief', <p className="text-stone-dark">{project.brief}</p>)}
+        {block('Our approach', <p className="text-stone-dark">{project.did.join(' / ')}</p>)}
+        {project.result && block('The result', <p className="text-stone-dark">{project.result}</p>)}
+      </div>
+      <ul className="mt-8 flex flex-wrap justify-center gap-3 md:gap-4">
         {(assets.deliveries[project.key] ?? []).map((im) => (
           <li key={im.src} className="art aspect-[4/5]! w-[calc(50%-6px)] md:flex-1">
             <Media {...im} />
           </li>
         ))}
       </ul>
+      <Button
+        className="mt-8"
+        onClick={() => {
+          onClose()
+          openEnquiry({ service, message: `I'd like to discuss a project similar to ${project.title}.` })
+        }}
+      >
+        Discuss a similar project
+      </Button>
     </Modal>
   )
 }

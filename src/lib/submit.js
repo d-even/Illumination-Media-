@@ -1,4 +1,4 @@
-import { contact } from '../data/site'
+import { contact, whatsappGreeting } from '../data/site'
 
 /**
  * Form submission.
@@ -31,7 +31,8 @@ export async function submitForm(kind, data) {
   if (endpoint === FORMSUBMIT) {
     const name = isMultipart ? data.get('name') : data.name
     const email = isMultipart ? data.get('email') : data.email
-    const extra = { _subject: `${SUBJECTS[kind]}${name ? ` from ${name}` : ''}`, _template: 'table', _captcha: 'false', _replyto: email || '' }
+    const team = isMultipart ? data.get('role') : data.service
+    const extra = { _subject: `${SUBJECTS[kind]}${team ? ` (${team})` : ''}${name ? ` from ${name}` : ''}`, _template: 'table', _captcha: 'false', _replyto: email || '' }
     if (isMultipart) Object.entries(extra).forEach(([k, v]) => data.set(k, v))
     else data = { ...data, ...extra }
   }
@@ -54,8 +55,8 @@ export const isPhone = (v) => /^\+?[\d\s().-]+$/.test(v.trim()) && v.replace(/\D
 /** Web address, with or without https:// */
 export const isWebAddress = (v) => /^(https?:\/\/)?[^\s/.]+(\.[^\s/.]+)+(\/\S*)?$/i.test(v.trim())
 
-/** wa.me link with a pre-filled message. */
+/** wa.me link with the site's one greeting, plus any extra lines. */
 export function whatsappLink(number, lines = []) {
-  const text = ["Hi Illumination Media, I'd like to talk about a project.", ...lines].filter(Boolean).join('\n')
+  const text = [whatsappGreeting, ...lines].filter(Boolean).join('\n')
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`
 }

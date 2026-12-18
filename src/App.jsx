@@ -16,8 +16,8 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          {/* The About page was retired; old links go to Home */}
-          <Route path="about" element={<Navigate to="/" replace />} />
+          {/* The About page was retired; old links go to the Group story */}
+          <Route path="about" element={<Navigate to="/#story" replace />} />
           <Route path="events" element={<Events />} />
           <Route path="media" element={<Media />} />
           <Route path="studio" element={<Studio />} />

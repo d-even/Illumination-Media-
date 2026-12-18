@@ -5,14 +5,16 @@ import { Media } from '../ui/Media'
 const pics = assets.media.capabilities
 
 /**
- * Editorial bento: the heading sits inside a staggered grid of photos, a moving tile and text blocks.
+ * Editorial bento: a staggered grid of photos, a moving tile and text blocks (with an optional heading).
+ * `intro` renders above the grid, inside the same section.
  * Clicking a tile opens the enquiry for that capability.
  */
-export function CapabilitiesBento({ tag, title, items, onPick }) {
+export function CapabilitiesBento({ tag, title, items, onPick, intro }) {
   const { strategy, content, art, social, paid, analytics } = items
 
   return (
-    <section id="capabilities" className="ivy sec" aria-labelledby="capabilities-title">
+    <section id="capabilities" className="ivy sec" {...(title ? { 'aria-labelledby': 'capabilities-title' } : { 'aria-label': 'Our capabilities' })}>
+      {intro && <div className="wrap mb-[clamp(56px,7vw,110px)]">{intro}</div>}
       <div className="mx-auto grid max-w-[1480px] gap-5 px-[max(3vw,20px)] sm:grid-cols-2 lg:grid-cols-[1.1fr_1.35fr_0.85fr_1fr]">
         <div className="flex flex-col gap-8 max-lg:order-2">
           <PhotoTile item={content} image={pics.content} ratio="aspect-[4/5]!" onPick={onPick} />
@@ -20,12 +22,16 @@ export function CapabilitiesBento({ tag, title, items, onPick }) {
         </div>
 
         <div className="flex flex-col gap-6 max-lg:order-1 sm:max-lg:col-span-2">
-          <div className="rv">
-            <p className="tag red">{tag}</p>
-            <h2 id="capabilities-title" className="mt-3 text-[clamp(44px,5vw,84px)]! leading-[0.92]! tracking-[-0.05em]! uppercase">
-              {title}
-            </h2>
-          </div>
+          {(tag || title) && (
+            <div className="rv">
+              {tag && <p className="tag red">{tag}</p>}
+              {title && (
+                <h2 id="capabilities-title" className="mt-3 text-[clamp(44px,5vw,84px)]! leading-[0.92]! tracking-[-0.05em]! uppercase">
+                  {title}
+                </h2>
+              )}
+            </div>
+          )}
           {/* Big photo with the red block set into its corner */}
           <button type="button" onClick={() => onPick(art)} className="group art rv block w-full flex-1 text-left sm:max-lg:aspect-[16/10]! lg:aspect-auto! lg:min-h-[560px]" aria-label={`Enquire about ${art.t}`}>
             <Media {...pics.art} className="transition-transform duration-1000 group-hover:scale-105" />

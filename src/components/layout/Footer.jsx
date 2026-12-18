@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import wordmark from '../../assets/brand/wordmark-light.png'
+import iconLogo from '../../assets/brand/icon-light.png'
 import { contact, nav, socials } from '../../data/site'
 import { useEnquiry } from '../enquiry/enquiryContext'
 import { Box, GoArrow } from '../ui/Box'
@@ -7,7 +7,7 @@ import { SocialIcon } from '../ui/Icons'
 import ring from '../../assets/brand/icon-light.png'
 
 const YEAR = new Date().getFullYear()
-const links = nav.flatMap((item) => (item.children ? item.children : [item]))
+const links = [...nav.flatMap((item) => (item.children ? item.children : [item])), { label: 'StudioByIllumination', to: '/studio' }]
 
 /** Red call-to-action card that sits above the footer on every page; opens the enquiry pop-up. */
 export function FooterCta({ label, title, text, service }) {
@@ -42,7 +42,7 @@ export function Footer() {
     <footer className="wrap pt-[clamp(56px,6vw,88px)] pb-8">
       <div className="flex flex-wrap justify-between gap-12">
         <div className="flex max-w-[360px] flex-col gap-5">
-          <img src={wordmark} alt="Illumination Media" className="w-[260px]" />
+          <img src={iconLogo} alt="Illumination Media" className="h-auto w-[96px]" />
           <p className="muted text-base">A creative group for events, media and branding. Strategy-led, creative-first.</p>
         </div>
 
@@ -80,7 +80,7 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`${s.name} (opens in a new tab)`}
-                            sig={false}
+                  sig={false}
                   className="grid! size-14 place-items-center rounded-2xl! p-0!"
                 >
                   <SocialIcon name={s.name} size={22} />

@@ -22,18 +22,14 @@ export const socials = [
 /** Group tagline, revealed on scroll on Home and Media. *Starred* words use the accent style. */
 export const tagline = 'Luminating businesses with *opportunities.*'
 
-/** Main navigation. `children` renders as a dropdown; Contact opens the enquiry pop-up. */
+/**
+ * Main navigation. `children` renders as a dropdown; Contact opens the enquiry pop-up.
+ * StudioByIllumination is reached from the "Brands we've delivered" menu on Media (and the footer).
+ */
 export const nav = [
   { label: 'Home', to: '/' },
   { label: 'Events', to: '/events' },
-  {
-    label: 'Media',
-    to: '/media',
-    children: [
-      { label: 'Media', to: '/media', note: 'Film, video and photography' },
-      { label: 'StudioByIllumination', to: '/studio', note: 'Our branding company, part of Media', accent: true },
-    ],
-  },
+  { label: 'Media', to: '/media' },
   { label: 'Careers', to: '/careers' },
 ]
 

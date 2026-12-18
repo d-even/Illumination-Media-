@@ -1,32 +1,49 @@
+import { contact } from '../data/site'
+
 /**
  * Form submission.
  *
- * Set these in a .env file to any service that accepts a POST
- * (Formspree, Getform, a serverless function, a CRM webhook):
+ * By default every form is emailed to contact.email (info@illumination.ae) through FormSubmit
+ * (https://formsubmit.co). The very first submission sends an activation email to that inbox:
+ * click "Activate Form" once and every later submission arrives as a normal email.
+ *
+ * To send somewhere else instead, set these in a .env file to any service that accepts a POST:
  *   VITE_ENQUIRY_ENDPOINT      JSON body
  *   VITE_APPLICATION_ENDPOINT  multipart body (includes the CV file)
- * Without an endpoint the form runs in demo mode: it validates, waits, and shows success.
  */
+const FORMSUBMIT = `https://formsubmit.co/ajax/${contact.email}`
+
 const ENDPOINTS = {
-  enquiry: import.meta.env.VITE_ENQUIRY_ENDPOINT,
-  application: import.meta.env.VITE_APPLICATION_ENDPOINT,
+  enquiry: import.meta.env.VITE_ENQUIRY_ENDPOINT || FORMSUBMIT,
+  application: import.meta.env.VITE_APPLICATION_ENDPOINT || FORMSUBMIT,
+}
+
+const SUBJECTS = {
+  enquiry: 'New website enquiry',
+  application: 'New job application',
 }
 
 export async function submitForm(kind, data) {
   const endpoint = ENDPOINTS[kind]
-  if (!endpoint) {
-    await new Promise((r) => setTimeout(r, 800))
-    if (import.meta.env.DEV) console.info(`[${kind}] demo mode, not sent`, data)
-    return
+  const isMultipart = data instanceof FormData
+
+  // FormSubmit options: subject line, readable table layout, no captcha page, reply goes to the sender
+  if (endpoint === FORMSUBMIT) {
+    const name = isMultipart ? data.get('name') : data.name
+    const email = isMultipart ? data.get('email') : data.email
+    const extra = { _subject: `${SUBJECTS[kind]}${name ? ` from ${name}` : ''}`, _template: 'table', _captcha: 'false', _replyto: email || '' }
+    if (isMultipart) Object.entries(extra).forEach(([k, v]) => data.set(k, v))
+    else data = { ...data, ...extra }
   }
 
-  const isMultipart = data instanceof FormData
   const res = await fetch(endpoint, {
     method: 'POST',
     headers: isMultipart ? { Accept: 'application/json' } : { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: isMultipart ? data : JSON.stringify(data),
   })
   if (!res.ok) throw new Error(`${kind} failed with status ${res.status}`)
+  const json = await res.json().catch(() => null)
+  if (json && (json.success === false || json.success === 'false')) throw new Error(json.message || `${kind} failed`)
 }
 
 export const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())

@@ -9,6 +9,8 @@ export const home = {
     tag: "How we're organised",
     lines: ['One group,', 'three specialists.'],
     lead: 'StudioByIllumination sits inside Media, so brand, film and photography are planned together.',
+    // Small line under the tagline in the mobile hero
+    sub: 'A Dubai creative group for a brighter tomorrow.',
   },
 
   marquee: ['Brand positioning', 'Creative strategy', 'Photography & video', 'Social media', 'Paid media', 'Exhibitions', 'Brand activations', 'Identity systems'],

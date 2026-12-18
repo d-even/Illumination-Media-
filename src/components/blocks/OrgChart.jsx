@@ -14,9 +14,10 @@ const vLine = 'h-10 w-0.5 bg-ember'
 
 /**
  * Group on top, Events and Media below, joined by red lines. Each division links to its page.
- * `onPhoto` switches to glass cards and light logos (home hero); sizes are the same everywhere.
+ * `onPhoto` switches to glass cards and light logos; sizes are the same everywhere.
+ * `studio` adds the StudioByIllumination box under Media.
  */
-export function OrgChart({ onPhoto = false, className = 'rv', ...rest }) {
+export function OrgChart({ onPhoto = false, studio = false, className = 'rv', ...rest }) {
   const glass = onPhoto ? 'border-ivory/25! bg-ink/60! backdrop-blur-md' : ''
 
   return (
@@ -39,6 +40,16 @@ export function OrgChart({ onPhoto = false, className = 'rv', ...rest }) {
               </h3>
               <p className="muted text-base">{d.text}</p>
             </Box>
+            {studio && d.to === '/media' && (
+              <>
+                <div aria-hidden="true" className={vLine} />
+                <Box to="/studio" className="solid w-[min(380px,100%)] items-center text-center">
+                  <p className="tag">Branding company, under Media</p>
+                  <h3>StudioByIllumination</h3>
+                  <p className="text-base">Strategy, identity, packaging, social</p>
+                </Box>
+              </>
+            )}
           </div>
         ))}
       </div>

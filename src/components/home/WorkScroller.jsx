@@ -1,8 +1,10 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router'
 import { assets, projectImage } from '../../data/assets'
 import { gsap, MQ, ScrollTrigger, useGSAP } from '../../lib/motion'
 import { Box } from '../ui/Box'
 import { Button } from '../ui/Button'
+import { ChevronDown } from '../ui/Icons'
 import { Media } from '../ui/Media'
 import { CloseButton, Modal } from '../ui/Modal'
 import { SectionHead } from '../ui/SectionHead'
@@ -10,7 +12,8 @@ import { SectionHead } from '../ui/SectionHead'
 /**
  * Selected work. On desktop the section pins (sized to exactly one screen, so nothing is cut off)
  * and the wide cards slide sideways as you scroll down;
- * on touch screens it's a native swipeable row. The button on each card opens what we delivered for that brand.
+ * on touch screens it's a native swipeable row. The button on each card opens a small menu:
+ * what we delivered for that brand, or StudioByIllumination.
  */
 export function WorkScroller({ tag, title, lead, items, button }) {
   const ref = useRef(null)
@@ -90,9 +93,7 @@ export function WorkScroller({ tag, title, lead, items, button }) {
                       ))}
                     </ul>
                   )}
-                  <Button onClick={() => setOpen(p)} className="mt-auto min-h-[46px]! self-start px-5! text-[15px]!" aria-label={`${button}: ${p.title}`}>
-                    {button}
-                  </Button>
+                  <BrandMenu label={button} title={p.title} onDelivered={() => setOpen(p)} />
                 </div>
               </Box>
             </li>
@@ -107,6 +108,61 @@ export function WorkScroller({ tag, title, lead, items, button }) {
 
       {open && <Delivered project={open} heading={button} onClose={close} />}
     </section>
+  )
+}
+
+/** "Brands we've delivered" button with a menu that opens upward (the card clips anything below it). */
+function BrandMenu({ label, title, onDelivered }) {
+  const [menu, setMenu] = useState(false)
+  const ref = useRef(null)
+
+  useEffect(() => {
+    if (!menu) return
+    const onDown = (e) => !ref.current?.contains(e.target) && setMenu(false)
+    const onKey = (e) => e.key === 'Escape' && setMenu(false)
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [menu])
+
+  const item = 'block w-full rounded-[12px] px-4 py-3.5 text-left transition-colors hover:bg-ink hover:text-ivory'
+
+  return (
+    <div ref={ref} className="relative mt-auto self-start" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setMenu(false)}>
+      {menu && (
+        <div className="dd absolute bottom-full left-0 z-10 mb-2.5 w-[min(280px,70vw)]!">
+          <button
+            type="button"
+            className={item}
+            onClick={() => {
+              setMenu(false)
+              onDelivered()
+            }}
+          >
+            <span className="tag block">What we delivered</span>
+            <span className="mt-1 block text-[15px]">See the work for {title}</span>
+          </button>
+          <Link to="/studio" className={item}>
+            <span className="tag red block">StudioByIllumination</span>
+            <span className="mt-1 block text-[15px]">Our branding company</span>
+          </Link>
+        </div>
+      )}
+      <Button
+        onClick={() => setMenu((m) => !m)}
+        arrow={false}
+        className="min-h-[46px]! px-5! text-[15px]!"
+        aria-expanded={menu}
+        aria-haspopup="true"
+        aria-label={`${label}: ${title}`}
+      >
+        {label}
+        <ChevronDown size={16} className={`transition-transform duration-300 ${menu ? '' : 'rotate-180'}`} />
+      </Button>
+    </div>
   )
 }
 

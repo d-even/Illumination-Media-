@@ -16,7 +16,10 @@ export default function Home() {
     <>
       <Seo {...home.seo} />
       <HomeHero />
-      <WordReveal big text={tagline} label="Our tagline" />
+      {/* Large screens: the tagline grows in as you scroll. On phones it is already in the hero. */}
+      <div className="max-lg:hidden">
+        <WordReveal big text={tagline} label="Our tagline" />
+      </div>
       <Marquee items={home.marquee} items2={home.marquee2} />
       <GroupCards {...home.group} />
       <VisionMission vision={group.vision} mission={group.mission} />

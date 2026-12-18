@@ -11,10 +11,20 @@ export const media = {
     lead: 'Brand films, event films, social video and photography, written, shot and finished in-house, with the same strategy that drives the rest of the group.',
   },
 
+  /** Team photo and text (from the old About page) */
+  story: {
+    tag: 'Our story',
+    title: 'The market has shaped us.',
+    paragraphs: [
+      'Our story began in the UAE in 2015, with work across ATL, BTL, retail, hospitality, events and broader brand communications. In 2021 we moved into a more concentrated digital, social-first model.',
+      'Today the group brings together Illumination Events & Exhibitions, Illumination Media for content, social and performance, and StudioByIllumination, our branding company. A UAE-grown perspective means we understand the expectations behind the brief: local behaviour, cultural context, commercial ambition and the details that make a brand feel at home here.',
+      'We work with no more than two active companies from the same industry at any one time, so we can guard ideas and give every partnership the thinking it deserves.',
+    ],
+    signoff: 'Locally fluent. Globally exacting.',
+  },
+
   /** Bento grid: `id` ties each capability to its tile in CapabilitiesBento.jsx */
   capabilities: {
-    tag: 'Think. Make. Move.',
-    title: 'Our capabilities',
     items: {
       strategy: { k: 'Think', t: 'Strategy & research', d: 'Brand positioning, audience and market research, creative strategy and campaign concepts.' },
       content: { k: 'Make', t: 'Photography & video', d: 'Short- and long-form content, shot and finished in-house.' },

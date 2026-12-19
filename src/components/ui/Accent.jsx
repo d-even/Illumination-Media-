@@ -3,6 +3,7 @@
  * `\n` forces a line break; `breakOn` limits that break to one breakpoint ('phone' = below lg).
  */
 export function Accent({ text, breakOn }) {
+  if (!text) return null
   const lines = text.split('\n')
   return lines.map((line, i) => (
     <span key={i}>

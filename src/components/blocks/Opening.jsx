@@ -2,8 +2,8 @@ import { Accent } from '../ui/Accent'
 import { Button } from '../ui/Button'
 
 /**
- * Opening screen used on every page: identity line, one visible H1, a one-sentence introduction
- * and two actions. Copy is real text, so it shows before any photo or film loads.
+ * Opening screen from the copy guide: identity line (optional), one visible H1, a one-sentence
+ * introduction (optional) and two actions. Copy is real text, so it shows before any photo or film loads.
  *   size     'group' (152px at 1440) or 'division' (108px)
  *   light    ivory page (Events, Studio) instead of black
  *   actions  [{ label, to | href | onClick, ghost }]
@@ -24,13 +24,15 @@ export function Opening({ identity, headline, breakOn, intro, actions, size = 'd
         </div>
       )}
       <div className={`wrap flex flex-col justify-center pt-[clamp(140px,16vw,190px)] pb-[clamp(72px,9vw,120px)] ${children ? '' : 'min-h-[min(860px,100svh)]'}`}>
-        <p className="fade font-display text-[clamp(26px,3vw,43px)] leading-[1.15] font-bold tracking-[-0.04em]">{identity}</p>
-        <h1 className={`fade mt-4 max-w-[1300px] ${headSize}`} style={{ animationDelay: '0.1s' }}>
+        {identity && <p className="fade mb-4 font-display text-[clamp(26px,3vw,43px)] leading-[1.15] font-bold tracking-[-0.04em]">{identity}</p>}
+        <h1 className={`fade max-w-[1300px] ${headSize}`} style={{ animationDelay: '0.1s' }}>
           <Accent text={headline} breakOn={breakOn} />
         </h1>
-        <p className={`lead intro fade mt-7 ${light ? 'text-stone-dark' : 'text-stone'}`} style={{ animationDelay: '0.2s' }}>
-          {intro}
-        </p>
+        {intro && (
+          <p className={`lead intro fade mt-7 ${light ? 'text-stone-dark' : 'text-stone'}`} style={{ animationDelay: '0.2s' }}>
+            {intro}
+          </p>
+        )}
         <div className="actions fade mt-10" style={{ animationDelay: '0.3s' }}>
           {actions.map(({ label, ghost, ...a }) => (
             <Button key={label} ghost={ghost} {...a}>

@@ -3,7 +3,7 @@ import { prefersReducedMotion } from '../../lib/motion'
 import { StillsLoop } from './StillsLoop'
 
 /**
- * Edge-to-edge showreel that plays muted in a loop (full screen unless `className` sets a height).
+ * Full-screen, edge-to-edge showreel that plays muted in a loop.
  * Without a `video` file, `stills` (a list of photos per panel) loop instead.
  */
 export function Showreel({ video, poster, stills, className = 'h-svh' }) {

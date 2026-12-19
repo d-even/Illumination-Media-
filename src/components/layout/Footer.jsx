@@ -1,26 +1,22 @@
 import { Link } from 'react-router'
 import iconLogo from '../../assets/brand/icon-light.png'
-import { contact, footerLine, footerLinks, socials } from '../../data/site'
-import { whatsappLink } from '../../lib/submit'
+import { contact, nav, socials } from '../../data/site'
 import { useEnquiry } from '../enquiry/enquiryContext'
 import { Box, GoArrow } from '../ui/Box'
 import { SocialIcon } from '../ui/Icons'
 import ring from '../../assets/brand/icon-light.png'
 
 const YEAR = new Date().getFullYear()
+const links = [...nav.flatMap((item) => (item.children ? item.children : [item])), { label: 'Studio by Illumination', to: '/studio' }]
 
-/**
- * Closing enquiry card above the footer: opens the enquiry panel with this page's team.
- * `button` is the visible action label; `title` may carry one *accent* phrase.
- */
-export function FooterCta({ label, title, text, service, button = 'Send a brief' }) {
+/** Red call-to-action card that sits above the footer on every page; opens the enquiry pop-up. */
+export function FooterCta({ label, title, text, service }) {
   const { openEnquiry } = useEnquiry()
   return (
     <section className="wrap pt-[clamp(56px,7vw,96px)]" aria-label={label}>
       <Box
         onClick={() => openEnquiry({ service })}
         className="solid rv min-h-[340px] w-full justify-between p-[clamp(32px,4vw,64px)]!"
-        aria-label={`${button}: ${title.replaceAll('*', '')}`}
       >
         <img src={ring} alt="" aria-hidden="true" className="absolute top-7 right-[3%] -z-10 w-[150px] opacity-90 max-md:hidden" />
         <span className="tag flex items-center">
@@ -28,16 +24,11 @@ export function FooterCta({ label, title, text, service, button = 'Send a brief'
           {label}
         </span>
         <span className="flex flex-wrap items-end justify-between gap-7">
-          <span className="max-w-[860px]">
-            <span className="block font-display text-[clamp(34px,3.9vw,56px)] leading-[1.08] font-bold tracking-[-0.055em] text-balance">
-              {title}
-            </span>
-            {text && <span className="lead mt-4 block max-w-[675px]">{text}</span>}
+          <span className="max-w-[760px]">
+            <span className="pal acc block">{title}</span>
+            <span className="lead mt-3.5 block max-w-[560px]">{text}</span>
           </span>
-          <span className="inline-flex items-center gap-4 font-display text-[16px] font-bold">
-            {button}
-            <GoArrow size={26} className="size-[76px]! border-ivory!" />
-          </span>
+          <GoArrow size={26} className="size-[76px]! border-ivory!" />
         </span>
       </Box>
     </section>
@@ -52,13 +43,13 @@ export function Footer() {
       <div className="flex flex-wrap justify-between gap-12">
         <div className="flex max-w-[360px] flex-col gap-5">
           <img src={iconLogo} alt="Illumination Group" className="h-auto w-[96px]" />
-          <p className="font-display text-[20px] leading-snug font-bold tracking-[-0.02em]">{footerLine}</p>
+          <p className="muted text-base">Live events, brand identities and campaigns from the UAE.</p>
         </div>
 
         <nav aria-label="Footer" className="flex flex-wrap gap-12">
           <div className="flex flex-col gap-2.5 text-base">
             <p className="tag muted mb-1.5">Explore</p>
-            {footerLinks.map((l) => (
+            {links.map((l) => (
               <Link key={l.to + l.label} to={l.to} className="hover:text-ember">
                 {l.label}
               </Link>
@@ -70,18 +61,12 @@ export function Footer() {
           <div className="flex flex-col gap-2.5 text-base">
             <p className="tag muted mb-1.5">Reach us</p>
             <a href={contact.phoneHref} className="hover:text-ember">
-              Call {contact.phoneDisplay}
-            </a>
-            <a href={whatsappLink(contact.whatsappNumber)} target="_blank" rel="noreferrer" className="hover:text-ember">
-              WhatsApp
+              {contact.phoneDisplay}
             </a>
             <a href={`mailto:${contact.email}`} className="hover:text-ember">
-              Email {contact.email}
+              {contact.email}
             </a>
-            <a href={contact.mapsLink} target="_blank" rel="noreferrer" className="hover:text-ember">
-              Directions
-              <span className="muted mt-0.5 block max-w-[280px] text-[15px]">{contact.address}</span>
-            </a>
+            <span className="muted">{contact.address}</span>
           </div>
         </nav>
 

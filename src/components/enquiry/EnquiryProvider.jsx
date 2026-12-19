@@ -1,7 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
-import { useLocation } from 'react-router'
 import blocks from '../../assets/brand/blocks.png'
-import { contact, contactDefault, socials, whatsappGreeting } from '../../data/site'
+import { contact, socials } from '../../data/site'
 import { Mail, MapPin, Phone, WhatsApp } from '../ui/Icons'
 import { CloseButton, Modal } from '../ui/Modal'
 import { EnquiryContext } from './enquiryContext'
@@ -9,25 +8,16 @@ import { EnquiryForm } from './EnquiryForm'
 
 const channels = [
   { label: 'Call', value: contact.phoneDisplay, href: contact.phoneHref, Icon: Phone },
-  { label: 'WhatsApp', value: contact.phoneDisplay, href: `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(whatsappGreeting)}`, Icon: WhatsApp, external: true },
+  { label: 'WhatsApp', value: contact.phoneDisplay, href: `https://wa.me/${contact.whatsappNumber}`, Icon: WhatsApp, external: true },
   { label: 'Email', value: contact.email, href: `mailto:${contact.email}`, Icon: Mail },
   { label: 'Directions', value: contact.address, href: contact.mapsLink, Icon: MapPin, external: true },
 ]
 
-/**
- * Holds the contact pop-up and lets any component open it via useEnquiry().
- * With no service given, the team follows the page (Events, Media, Branding, else Help me choose).
- * What the visitor has typed is kept between openings, so a prefill never overwrites their message.
- */
+/** Holds the contact pop-up and lets any component open it via useEnquiry(). */
 export function EnquiryProvider({ children }) {
   const [prefill, setPrefill] = useState(null) // null = closed
-  const [draft, setDraft] = useState(null)
-  const { pathname } = useLocation()
 
-  const openEnquiry = useCallback(
-    (options = {}) => setPrefill({ ...options, service: options.service ?? contactDefault(pathname) }),
-    [pathname],
-  )
+  const openEnquiry = useCallback((options = {}) => setPrefill(options), [])
   const close = useCallback(() => setPrefill(null), [])
   const value = useMemo(() => ({ openEnquiry }), [openEnquiry])
 
@@ -85,13 +75,10 @@ export function EnquiryProvider({ children }) {
               <div>
                 <p className="tag red">Enquiry</p>
                 <h3 className="mt-3 text-[clamp(24px,2.2vw,32px)]">Tell us what's next.</h3>
-                <p className="mt-2 max-w-[440px] text-[15px] text-stone-dark">
-                  A few lines are enough. If you're still working out the details, tell us what you know so far.
-                </p>
               </div>
               <CloseButton onClick={close} label="Close enquiry" className="relative z-10 border-ivory! bg-ink" />
             </div>
-            <EnquiryForm prefill={prefill} draft={draft} onDraft={setDraft} />
+            <EnquiryForm prefill={prefill} />
           </div>
         </Modal>
       )}

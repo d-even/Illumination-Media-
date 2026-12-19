@@ -10,34 +10,19 @@ import { WhatsAppButton } from './WhatsAppButton'
 
 /** Shared frame for every page: navbar, page content, footer, enquiry pop-up. */
 export function Layout() {
-  const { pathname, hash } = useLocation()
+  const { pathname } = useLocation()
 
   useEffect(() => initSmoothScroll(), [])
   useReveal()
   useCardSpotlight()
   useInPageAnchors()
 
-  // New page: start at the top (or at #section when the link has one) and re-measure scroll animations
+  // New page: start at the top and re-measure scroll animations
   useEffect(() => {
     resetScroll()
-    let timer
-    const id = requestAnimationFrame(() => {
-      ScrollTrigger.refresh()
-      // Lazy pages may still be loading: look for the target for up to 2 seconds
-      if (!hash) return
-      const started = Date.now()
-      const seek = () => {
-        const target = document.getElementById(decodeURIComponent(hash.slice(1)))
-        if (target) scrollToTarget(target)
-        else if (Date.now() - started < 2000) timer = setTimeout(seek, 100)
-      }
-      seek()
-    })
-    return () => {
-      cancelAnimationFrame(id)
-      clearTimeout(timer)
-    }
-  }, [pathname, hash])
+    const id = requestAnimationFrame(() => ScrollTrigger.refresh())
+    return () => cancelAnimationFrame(id)
+  }, [pathname])
 
   return (
     <EnquiryProvider>

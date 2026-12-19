@@ -1,25 +1,21 @@
 import { useState } from 'react'
-import { Opening } from '../components/blocks/Opening'
-import { TextSection } from '../components/blocks/TextSection'
-import { Values } from '../components/blocks/Values'
+import { PageHero } from '../components/blocks/PageHero'
 import { Box } from '../components/ui/Box'
 import { Button } from '../components/ui/Button'
 import { Upload } from '../components/ui/Icons'
+import { Media } from '../components/ui/Media'
 import { SectionHead } from '../components/ui/SectionHead'
 import { Seo } from '../components/ui/Seo'
 import { assets } from '../data/assets'
 import { careers } from '../data/pages/careers'
-import { group } from '../data/pages/group'
 import { scrollToTarget } from '../lib/smoothScroll'
 import { isEmail, isPhone, isWebAddress, submitForm } from '../lib/submit'
 
 const OPEN = 'Open application'
 
-/** Careers: Opening / Culture (and values) / Open roles or empty state / Application. */
 export default function Careers() {
-  const { opening, culture, roles, apply } = careers
+  const { hero, culture, roles, apply } = careers
   const [role, setRole] = useState(OPEN)
-  const hasRoles = roles.items.length > 0
 
   const pickRole = (t) => {
     setRole(t)
@@ -29,60 +25,62 @@ export default function Careers() {
   return (
     <>
       <Seo />
-      <Opening
-        identity={opening.identity}
-        headline={opening.headline}
-        intro={opening.intro}
-        background={assets.careers.background.src}
-        actions={[
-          ...(hasRoles ? [{ label: 'See open roles', href: '#roles' }] : []),
-          { label: 'Send an open application', href: '#apply', ghost: hasRoles },
-        ]}
-      />
+      <PageHero tag={hero.tag} lines={hero.lines} lead={hero.lead} background={assets.careers.background}>
+        <Button href="#roles">See open roles</Button>
+        <Button href="#apply" ghost arrow={false}>
+          Send an open application
+        </Button>
+      </PageHero>
 
-      <TextSection id="culture" {...culture} image={assets.careers.crew} />
-      <Values {...group.values} />
+      {/* Culture: wide crew banner + 4 cards */}
+      <section className="ivy sec" aria-labelledby="culture-title">
+        <div className="wrap">
+          <SectionHead id="culture-title" tag={culture.tag} title={culture.title} lead={culture.lead} />
+          <div className="art rv mb-5 aspect-[16/6]! rounded-[22px]! max-md:aspect-[4/3]!">
+            <Media {...assets.careers.crew} />
+          </div>
+          <ul className="g4">
+            {culture.items.map((c, i) => (
+              <li key={c.t} className="flex">
+                <Box star className="rv w-full" style={{ transitionDelay: `${i * 80}ms` }}>
+                  <h3>{c.t}</h3>
+                  <p className="muted">{c.d}</p>
+                </Box>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      {/* Roles, or the empty state */}
+      {/* Roles */}
       <section id="roles" className="sec" aria-labelledby="roles-title">
         <div className="wrap">
-          {hasRoles ? (
-            <>
-              <SectionHead id="roles-title" tag={roles.tag} title={roles.title} tagClass="" />
-              <ul className="flex flex-col gap-4">
-                {roles.items.map((r) => (
-                  <li key={r.t}>
-                    <Box
-                      onClick={() => pickRole(r.t)}
-                      go
-                      className="rv w-full gap-6! md:flex-row! md:items-center md:justify-between md:pr-28!"
-                      aria-label={`Apply for this role: ${r.t}`}
-                    >
-                      <div className="max-w-[640px]">
-                        <p className="tag red">{r.team}</p>
-                        <h3 className="mt-2">{r.t}</h3>
-                        <p className="muted mt-2">{r.d}</p>
-                      </div>
-                      <div className="flex flex-wrap gap-2">
-                        {[r.loc, r.type].filter(Boolean).map((x) => (
-                          <span key={x} className="tag rounded-full border border-ivory/15 px-3 py-1.5">
-                            {x}
-                          </span>
-                        ))}
-                      </div>
-                    </Box>
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : (
-            <div className="rv max-w-[675px]">
-              <h2 id="roles-title" className="tag red">
-                {roles.empty.tag}
-              </h2>
-              <p className="lead mt-4">{roles.empty.text}</p>
-            </div>
-          )}
+          <SectionHead id="roles-title" tag={roles.tag} title={roles.title} lead={roles.lead} tagClass="" />
+          <ul className="flex flex-col gap-4">
+            {roles.items.map((r) => (
+              <li key={r.t}>
+                <Box
+                  onClick={() => pickRole(r.t)}
+                  go
+                  className="rv w-full gap-6! md:flex-row! md:items-center md:justify-between md:pr-28!"
+                  aria-label={`Apply for ${r.t}`}
+                >
+                  <div className="max-w-[640px]">
+                    <p className="tag red">{r.team}</p>
+                    <h3 className="mt-2">{r.t}</h3>
+                    <p className="muted mt-2">{r.d}</p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {[r.loc, r.type].map((x) => (
+                      <span key={x} className="tag rounded-full border border-ivory/15 px-3 py-1.5">
+                        {x}
+                      </span>
+                    ))}
+                  </div>
+                </Box>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -90,7 +88,7 @@ export default function Careers() {
       <section id="apply" className="sec pt-0!" aria-labelledby="apply-title">
         <div className="wrap">
           <div className="ivy on-light rv rounded-[22px] bg-ivory p-[clamp(24px,4vw,56px)] text-ink">
-            <SectionHead id="apply-title" tag={apply.tag} title={apply.title} />
+            <SectionHead id="apply-title" tag={apply.tag} title={apply.title} lead={apply.lead} />
             <ApplicationForm role={role} setRole={setRole} roleOptions={[...roles.items.map((r) => r.t), OPEN]} />
           </div>
         </div>
@@ -147,7 +145,7 @@ function ApplicationForm({ role, setRole, roleOptions }) {
     return (
       <div role="status" className="fade flex flex-col gap-4">
         <p className="pal acc red">Thank you, {sentAs.name}.</p>
-        <p className="lead">We've received your application{sentAs.role === OPEN ? '' : ` for ${sentAs.role}`}.</p>
+        <p className="lead">We've received your application.</p>
         <Button
           ghost
           arrow={false}

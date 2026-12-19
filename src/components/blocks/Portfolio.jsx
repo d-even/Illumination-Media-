@@ -9,7 +9,7 @@ import { SectionHead } from '../ui/SectionHead'
 
 /**
  * Filterable project grid (Demo "Gallery"). Each card opens a detail pop-up
- * with the brief, our approach, the result (when confirmed) and a link to discuss a similar project.
+ * with the brief, what we did, and a shortcut to enquire about something similar.
  */
 export function Portfolio({ id = 'work', tag, title, lead, items, service }) {
   const cats = useMemo(() => ['All', ...new Set(items.map((p) => p.cat))], [items])
@@ -64,7 +64,7 @@ export function Portfolio({ id = 'work', tag, title, lead, items, service }) {
               {[open.cat, open.loc, open.year].filter(Boolean).join(' · ')}
             </p>
             <h2 className="text-[clamp(28px,3vw,40px)]!">{open.t}</h2>
-            {open.client && <p className="muted text-base">Client: {open.client}</p>}
+            <p className="muted text-base">Client: {open.client}</p>
             <div>
               <p className="tag mb-2">The brief</p>
               <p>{open.brief}</p>
@@ -80,13 +80,6 @@ export function Portfolio({ id = 'work', tag, title, lead, items, service }) {
                 ))}
               </ul>
             </div>
-            {/* Shown only once the result is confirmed */}
-            {open.result && (
-              <div>
-                <p className="tag mb-2">The result</p>
-                <p>{open.result}</p>
-              </div>
-            )}
             <Button
               className="mt-auto self-start"
               onClick={() => {

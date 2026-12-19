@@ -1,38 +1,52 @@
-/** Group homepage copy, from "Illumination Group Website Copy and Developer Guide" (pp. 4–5). */
 export const home = {
+  /** Hero from the copy guide: the slogan and two buttons. "Loud." moves to line two on phones. */
   opening: {
-    identity: 'Illumination Group',
-    // "Loud." in lime Palatino italic, moved to line two on phones only
     headline: 'Out and\n*Loud.*',
-    intro: 'We design the exhibition stand you walk into, the launch you talk about and the campaign you send to a friend.',
     actions: [
       { label: 'Illumination Events', to: '/events' },
       { label: 'Illumination Media', to: '/media' },
     ],
   },
 
-  story: {
-    label: '01 / Our story',
-    title: 'It started *in a room.*',
-    paragraphs: [
-      'Our parent company, Illumination Events & Exhibitions, brings people together at trade shows and conferences. Media takes those conversations beyond the exhibition floor.',
-      'We formed Illumination Media in 2021 and began operating in 2023. Today, the two teams work side by side on everything from the invitation to the campaign that follows.',
-    ],
+  hero: {
+    tag: "How we're organised",
+    lines: ['One group,', 'three specialists.'],
+    lead: 'Studio by Illumination sits inside Media, so brand, film and photography are planned together.',
+    // Small line under the tagline in the mobile hero
+    sub: 'We design the exhibition stand you walk into, the launch you talk about and the campaign you send to a friend.',
   },
 
-  together: {
-    label: '02 / Working together',
-    title: 'Take a *product launch.*',
-    paragraphs: [
-      'Events maps the route from the entrance to the first demonstration. Media turns the question everyone asks at the demo into the opening line of the next campaign.',
+  marquee: ['Brand positioning', 'Creative strategy', 'Photography & video', 'Social media', 'Paid media', 'Exhibitions', 'Brand activations', 'Identity systems'],
+
+  marquee2: ['Events & exhibitions', 'Content & social', 'Brand building', 'Made in the UAE', 'Lead generation'],
+
+  group: {
+    tag: 'Our story',
+    title: 'It started in a room.',
+    lead: 'Our parent company, Illumination Events & Exhibitions, brings people together at trade shows and conferences. Media takes those conversations beyond the exhibition floor.',
+    items: [
+      {
+        to: '/events',
+        tag: 'Events',
+        title: 'Illumination Events & Exhibitions',
+        logo: true,
+        text: 'We plan and produce exhibitions, conferences and brand activations across the Middle East. The first question we ask is who needs to meet whom.',
+        list: ['Exhibitions', 'Conferences', 'Activations'],
+      },
+      {
+        to: '/media',
+        tag: 'Media',
+        title: 'Illumination Media',
+        text: 'We help brands find a voice people recognise, then put it to work across social media, film and paid campaigns.',
+        list: ['Content', 'Social', 'Paid media'],
+      },
     ],
   },
 
   footerCta: {
-    label: '03 / Shared enquiry',
+    label: 'Shared enquiry',
     title: 'Planning something that needs both teams?',
     text: "Send one brief. We'll bring the right people to the first conversation.",
     service: 'Both teams',
-    button: 'Brief both teams',
   },
 }

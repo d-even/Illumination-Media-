@@ -4,7 +4,6 @@ import eventsLogo from '../../assets/brand/events-logo-light.png'
 import iconLogo from '../../assets/brand/icon-light.png'
 import mediaLogo from '../../assets/brand/wordmark-light.png'
 import eventsDark from '../../assets/Logo EVENT/2.png'
-import mediaDark from '../../assets/LogoMedia/2.png'
 import { nav } from '../../data/site'
 import { setScrollLocked } from '../../lib/smoothScroll'
 import { useEnquiry } from '../enquiry/enquiryContext'
@@ -12,12 +11,12 @@ import { ChevronDown, Close, Menu } from '../ui/Icons'
 
 const WIDE = 'h-auto w-[200px] max-sm:w-[170px]'
 
-/** Events and Media (with its Studio) show their own logo; every other page shows the Group "I" icon. */
+/** Events and Media (with its Studio) show their own logo; every other page shows the "I" icon. */
 function Logo({ dark = false }) {
   const { pathname } = useLocation()
   const section = pathname.split('/')[1]
   if (section === 'events') return <img src={dark ? eventsDark : eventsLogo} alt="Illumination Events & Exhibitions" className={WIDE} />
-  if (section === 'media' || section === 'studio') return <img src={dark ? mediaDark : mediaLogo} alt="Illumination Media" className={WIDE} />
+  if (section === 'media' || section === 'studio') return <img src={mediaLogo} alt="Illumination Media" className={WIDE} />
   return <img src={iconLogo} alt="Illumination Group" className="h-12 w-auto" />
 }
 
@@ -27,8 +26,8 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const { openEnquiry } = useEnquiry()
   const { pathname } = useLocation()
-  // Events and Studio open on ivory: dark text and logos until the bar turns to glass
-  const light = !scrolled && ['events', 'studio'].includes(pathname.split('/')[1])
+  // Events opens on ivory: dark text and logo until the bar turns to glass
+  const light = !scrolled && pathname.split('/')[1] === 'events'
 
   useEffect(() => {
     const onScroll = () => {
